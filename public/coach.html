@@ -1,0 +1,412 @@
+<!DOCTYPE html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bhavesh Personal Speaking Coach</title>
+<meta name="description" content="Private browser-based speech coach with a dedicated transcription agent and downloadable transcripts.">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07080c;--sf:#10121a;--sf2:#171a25;--ln:#262a3a;--tx:#eef0f6;--mu:#8e95aa;--c1:#f2b98d;--c2:#d9708f;--c3:#7a86ff;--g:#58e0a0;--a:#ffbe5c;--r:#ff6b86;--gl:rgba(122,134,255,.2)}
+[data-theme=light]{--bg:#f7f2ea;--sf:#fffdf9;--sf2:#f0e9dd;--ln:#ded3c2;--tx:#1d1a16;--mu:#6f6657;--c1:#b8602f;--c2:#b0456a;--c3:#4650d6;--g:#1f9d67;--a:#c98a12;--r:#d6385a;--gl:rgba(184,96,47,.16)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.6 Inter,system-ui,sans-serif;transition:background .3s}
+body::before{content:"";position:fixed;inset:-20%;z-index:-1;background:radial-gradient(40% 35% at 20% 15%,rgba(242,185,141,.16),transparent 70%),radial-gradient(35% 40% at 85% 20%,rgba(122,134,255,.2),transparent 70%),radial-gradient(40% 40% at 60% 90%,rgba(217,112,143,.14),transparent 70%);animation:dr 24s ease-in-out infinite alternate}@keyframes dr{to{transform:translate3d(3%,4%,0) scale(1.08)}}
+header{display:flex;gap:10px;align-items:center;padding:14px 26px;position:sticky;top:0;z-index:5;backdrop-filter:blur(16px);background:color-mix(in srgb,var(--bg) 70%,transparent);border-bottom:1px solid var(--ln);flex-wrap:wrap}
+.logo{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--c1),var(--c2),var(--c3));margin-right:4px}.bn{font:700 15px Sora;margin-right:auto}
+.nav{display:flex;gap:4px;background:var(--sf2);border:1px solid var(--ln);border-radius:14px;padding:4px}.nav button,.seg button{border:0;background:none;color:var(--mu);padding:8px 16px;border-radius:10px;cursor:pointer;font:600 13px Inter}.nav button.on,.seg button.on{background:linear-gradient(135deg,var(--c1),var(--c2));color:#140c08}
+.seg{display:inline-flex;background:var(--sf2);border:1px solid var(--ln);border-radius:14px;padding:4px}
+.btn{font:600 14px Inter;color:var(--tx);border:1px solid transparent;border-radius:14px;padding:11px 20px;cursor:pointer;background:linear-gradient(var(--sf2),var(--sf2)) padding-box,linear-gradient(135deg,var(--c1),var(--c2),var(--c3)) border-box;transition:.25s}.btn:hover{transform:translateY(-2px);box-shadow:0 8px 28px var(--gl)}.btn:disabled{opacity:.5}
+.btn.pri{background:linear-gradient(135deg,var(--c1),var(--c2) 55%,var(--c3)) border-box;color:#140c08}
+main{max-width:1080px;margin:0 auto;padding:26px}.hero{padding:40px 0 30px}.hero small{letter-spacing:.2em;text-transform:uppercase;color:var(--c1);font-weight:600}
+.hero h1{font:800 clamp(38px,7vw,76px)/1.02 Sora;margin:10px 0 14px;background:linear-gradient(120deg,var(--tx) 20%,var(--c1) 55%,var(--c3));-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--mu);max-width:620px;font-size:17px}
+.card{background:linear-gradient(180deg,var(--sf),var(--sf2));border:1px solid var(--ln);border-radius:20px;padding:22px;margin-bottom:18px}h2{font:700 18px Sora;margin:0 0 14px}h3,h4{font:700 15px Sora;margin:16px 0 6px;color:var(--c1)}
+input,select{background:var(--sf2);border:1px solid var(--ln);color:var(--tx);padding:11px 13px;border-radius:12px;font:inherit;min-width:0}input:focus{outline:2px solid var(--c3)}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.row>input{flex:1;min-width:160px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.m{background:var(--sf2);border-radius:14px;padding:12px 14px;border-left:4px solid var(--mu)}.m b{display:block;font:700 21px Sora}.m small{color:var(--mu)}.g{border-color:var(--g)}.a{border-color:var(--a)}.r{border-color:var(--r)}
+.mu{color:var(--mu)}.up{color:var(--g)}.dn{color:var(--r)}.rings{display:flex;justify-content:space-around;flex-wrap:wrap;gap:20px}.ring{position:relative;width:170px;text-align:center}.ring svg{width:150px}.ring b{position:absolute;top:0;left:0;width:100%;height:150px;display:flex;align-items:center;justify-content:center;font:800 38px Sora}.ring span{font-weight:600}
+.bar{height:8px;border-radius:6px;background:var(--sf2);margin:3px 0 10px;overflow:hidden}.bar i{display:block;height:100%;border-radius:6px}
+video{width:100%;max-height:360px;border-radius:16px;background:#000}#wf{width:100%;height:110px;cursor:pointer;display:block;margin-top:10px}
+.tr{max-height:360px;overflow:auto;background:var(--sf2);border-radius:14px;padding:16px;line-height:2}.w{cursor:pointer;padding:1px 2px;border-radius:5px}.w:hover{background:var(--gl)}.w.now{background:var(--c1);color:#140c08}.fh{background:rgba(255,107,134,.3)}.fs{box-shadow:inset 0 -2px var(--a)}.fb{box-shadow:inset 0 -2px var(--c3)}.lc{text-decoration:underline dotted var(--mu)}.gp{color:var(--a);font-size:12px}
+.file{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;background:var(--sf2);border-radius:14px;margin-bottom:8px}.new{background:var(--c2);color:#fff;border-radius:6px;padding:1px 7px;font-size:11px;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px 6px;border-bottom:1px solid var(--ln);text-align:left}th{color:var(--mu)}.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:760px){.two{grid-template-columns:1fr}}
+.stt{margin:10px 0;color:var(--c1);font-weight:600}.spin{display:inline-block;width:12px;height:12px;border:2px solid var(--c1);border-top-color:transparent;border-radius:50%;animation:sp .8s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+#lk{position:fixed;inset:0;background:var(--bg);z-index:99;display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px}label{display:block;font-weight:600;margin:12px 0 4px}label+input{width:100%}
+.wh{position:relative;overflow:hidden;border-radius:24px;margin-bottom:18px;padding:26px;border:1px solid var(--ln);background:linear-gradient(180deg,var(--sf),var(--sf2))}
+.wh::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 60% at 15% 0%,rgba(242,185,141,.16),transparent 70%),radial-gradient(45% 55% at 100% 100%,rgba(122,134,255,.18),transparent 70%);pointer-events:none}
+.wh>*{position:relative}.wh-top{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:6px}.wh-top h2{margin:0;font:800 24px Sora}.wh-top small{color:var(--c1);letter-spacing:.18em;text-transform:uppercase;font-weight:600;display:block;font-size:11px}
+.wh-top .sp{margin-left:auto;color:var(--mu);font-size:13px}.wh-body{display:grid;grid-template-columns:minmax(260px,380px) 1fr;gap:28px;align-items:center;margin-top:14px}@media(max-width:820px){.wh-body{grid-template-columns:1fr}}
+.wh-stage{position:relative;width:100%;max-width:380px;aspect-ratio:1;margin:auto}.wh-stage canvas{width:100%;height:100%;display:block;filter:drop-shadow(0 14px 34px var(--gl))}
+.wh-ptr{position:absolute;top:-6px;left:50%;width:30px;height:38px;transform:translateX(-50%);z-index:2;filter:drop-shadow(0 4px 8px rgba(0,0,0,.45))}
+.wh-hub{position:absolute;top:50%;left:50%;width:86px;height:86px;transform:translate(-50%,-50%);border-radius:50%;border:0;cursor:pointer;font:800 15px Sora;color:#140c08;background:linear-gradient(135deg,var(--c1),var(--c2) 55%,var(--c3));box-shadow:0 0 0 6px var(--sf),0 10px 30px var(--gl);transition:.25s}.wh-hub:hover{transform:translate(-50%,-50%) scale(1.07)}.wh-hub:disabled{opacity:.7;cursor:wait}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 14px}.chip{border:1px solid var(--ln);background:var(--sf2);color:var(--mu);border-radius:999px;padding:6px 13px;font:600 12px Inter;cursor:pointer;transition:.2s}.chip:hover{color:var(--tx);border-color:var(--c1)}.chip.on{background:linear-gradient(135deg,var(--c1),var(--c2));color:#140c08;border-color:transparent}
+.wh-res{background:color-mix(in srgb,var(--sf2) 85%,transparent);border:1px solid var(--ln);border-radius:18px;padding:20px;min-height:230px;animation:wi .5s ease}@keyframes wi{from{opacity:0;transform:translateY(10px)}}
+.wh-res h3.tt{font:800 clamp(20px,3vw,28px)/1.25 Sora;color:var(--tx);margin:8px 0 12px}.tags{display:flex;gap:6px;flex-wrap:wrap}.tag{font:600 11px Inter;padding:3px 10px;border-radius:999px;background:var(--gl);color:var(--c1)}
+.lb{background:var(--sf);border-left:4px solid var(--c3);border-radius:12px;padding:12px 16px;margin:12px 0}.lb b{font:700 13px Sora;color:var(--c3)}.lb ol,.lb ul{margin:6px 0 0 18px;padding:0;color:var(--mu);font-size:14px}.lb li{margin:3px 0}
+.wh-act{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.wh-empty{color:var(--mu);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:190px;gap:6px}.wh-empty b{font:700 18px Sora;color:var(--tx)}
+</style></head><body>
+<div id="lk"><div class="logo" style="width:60px;height:60px"></div><h2>Bhavesh Personal Speaking Coach</h2><input id="lki" type="password" placeholder="Passcode"><button class="btn pri" id="lkb">Unlock</button></div>
+<header><div class="logo"></div><div class="bn">Bhavesh Personal Speaking Coach</div><div class="nav" id="nav"><button data-t="s" class="on">Studio</button><button data-t="p">Progress</button><button data-t="w">Weekly</button><button data-t="c">Settings</button></div><a class="btn" id="hub" href="./" style="text-decoration:none">Planner ↗</a><button class="btn" id="th"></button></header>
+<main id="v"></main>
+<script>
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s),esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const CFG=()=>JSON.parse(localStorage.getItem('sc_cfg')||'{}'),H=()=>JSON.parse(localStorage.getItem('sc_hist')||'[]'),saveH=h=>localStorage.setItem('sc_hist',JSON.stringify(h));
+const HARD=new Set(['um','umm','uh','uhh','er','erm','ah','hmm','hm']),SOFT=new Set(['like','basically','actually','literally','okay','right','so']),MULTI=['you know','i mean','kind of','sort of'],HEDGE=new Set(['just','maybe','probably','guess']);
+const MT={mp4:'video/mp4',mov:'video/quicktime',webm:'video/webm',mkv:'video/x-matroska',m4a:'audio/mp4',mp3:'audio/mpeg',wav:'audio/wav',ogg:'audio/ogg',aac:'audio/aac',flac:'audio/flac'};
+const cl=w=>w.toLowerCase().replace(/[^\w']/g,''),p2=n=>String(n).padStart(2,'0'),mmss=s=>p2(Math.floor(s/60))+':'+p2(Math.floor(s%60));
+const avg=a=>{a=a.filter(x=>x!=null&&!isNaN(x));return a.length?a.reduce((x,y)=>x+y)/a.length:null},r1=v=>v==null?null:Math.round(v*10)/10,r2=v=>v==null?null:Math.round(v*100)/100;
+function interp(v,p){if(v==null||isNaN(v))return null;if(v<=p[0][0])return p[0][1];for(let i=1;i<p.length;i++)if(v<=p[i][0]){const[a,b]=p[i-1],[c,d]=p[i];return b+(d-b)*(v-a)/(c-a)}return p[p.length-1][1]}
+const B={hard:[[.5,9],[1.5,7],[3,5],[5,3]],soft:[[1.5,9],[3,7],[5,5],[8,3]],but:[[.8,9],[1.5,7],[2.5,5],[4,3]],cs:[[10,9],[20,7],[35,5],[50,3]],hes:[[1,9],[3,7],[6,5],[10,3]],wpm:[[85,3],[100,5],[115,7],[130,9],[160,9],[175,7],[190,5],[210,3]],del:[[1,3],[2,5],[4,7],[6,9],[12,9],[15,7],[20,5],[26,3]],pit:[[1,3],[1.5,4.5],[2.5,6.5],[3.5,9],[6,9],[9,6]],dyn:[[5,3],[7,4.5],[10,6],[14,8],[22,9],[30,6]],snr:[[10,3],[15,4.5],[22,6.5],[30,8.5],[40,9]],tr:[[5,9],[15,7],[30,5],[50,3]],vol:[[-45,2],[-38,4],[-32,6],[-26,8],[-18,9],[-10,7],[-5,4]],cf:[[.8,3],[.88,5],[.93,7],[.96,8.5],[.98,9.5]],lw:[[2,9],[5,7],[9,5],[14,3]],sl:[[4,4],[8,7],[12,9],[22,9],[28,6],[40,3]],hed:[[.5,9],[1.5,7],[3,5],[5,3]]};
+const DIMS={presence:'Presence & space',volume:'Volume & projection',clarity:'Voice clarity',variety:'Vocal variety',pace:'Pace',pauses:'Pauses & spacing',fillers:'Fillers',connectors:'"But" & connectors',sentences:'Sentence construction'};
+const colv=s=>s>=7.5?'var(--g)':s>=5.5?'var(--a)':'var(--r)',col=s=>s==null?'':s>=7.5?'g':s>=5.5?'a':'r';
+const SYS="You are Bhavesh's elite personal speech and public-speaking coach (he is a student heading toward a BBA, MBA and an AI-in-finance career; frame drills for interviews and presentations). You receive objective measurements from a speech-recognition engine and audio analysis, plus the transcript. Never claim you heard the audio; judge the voice only from the numbers (word-recognition confidence reflects how clearly words were pronounced). Be direct, warm and specific; cite timestamps and exact words; no flattery. Use these ## sections: Confidence & presence; Voice clarity (pronunciation, enunciation, volume, trailing off; name the unclear words and how to fix each); Sentences (quote the 3 weakest, BEFORE → AFTER, point first, no circling or hedging); Fillers and connectors (including 'but'); Public-speaking upgrades (structure, opening, closing, pauses, emphasis, body-language cues to practice); Tomorrow's 10-minute plan (3 drills with times and numeric targets). Under 700 words.";
+let cur=null,GH=[],src='up',busy=false;
+const status=t=>{const e=$('#stt');if(e)e.innerHTML=t?'<span class=spin></span> '+t:''};
+const md=t=>esc(t).replace(/^## (.*)$/gm,'<h4>$1</h4>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/^[-*] /gm,'• ').replace(/\n/g,'<br>');
+const sha=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+const setTheme=t=>{document.documentElement.dataset.theme=t;localStorage.setItem('sc_theme',t);$('#th').textContent=t=='dark'?'☀ Light mode':'🌙 Dark mode';cur&&$('#wf')&&wave(cur)};
+function dl(n,t){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t]));a.download=n;a.click()}
+
+async function audioBufferToMono(buf){
+ const n=buf.length,o=new Float32Array(n),k=buf.numberOfChannels;
+ for(let c=0;c<k;c++){const d=buf.getChannelData(c);for(let i=0;i<n;i++)o[i]+=d[i]/k}
+ return o;
+}
+async function decodeAudioBlob(b){
+ let ctx;
+ try{
+  ctx=new AudioContext({sampleRate:16000});
+  const buf=await ctx.decodeAudioData(await b.arrayBuffer());
+  return await audioBufferToMono(buf);
+ }catch(e){throw Error("The browser could not decode this audio file. Try MP3, WAV, M4A, or an MP4 with a supported audio codec. Details: "+(e?.message||e))}
+ finally{if(ctx&&ctx.state!=='closed')await ctx.close().catch(()=>{})}
+}
+async function extractVideoAudio(b){
+ if(!('MediaRecorder' in window)||!('AudioContext' in window))throw Error('This browser cannot extract audio from video directly. Try exporting the video audio as MP3, WAV or M4A.');
+ let ctx,video,url,recorder;
+ try{
+  url=URL.createObjectURL(b);video=document.createElement('video');video.preload='auto';video.playsInline=true;video.src=url;
+  await new Promise((resolve,reject)=>{video.onloadedmetadata=resolve;video.onerror=()=>reject(Error('The browser cannot play this video format. Try MP4 (H.264) or export the audio as MP3/WAV.'));video.load()});
+  if(!Number.isFinite(video.duration)||video.duration<=0)throw Error('The video duration could not be read.');
+  status('Extracting audio from video ('+mmss(video.duration)+')… playback runs once; keep this tab open');
+  ctx=new AudioContext({sampleRate:16000});
+  const source=ctx.createMediaElementSource(video),capture=ctx.createMediaStreamDestination(),silent=ctx.createGain();silent.gain.value=0;source.connect(capture);source.connect(silent);silent.connect(ctx.destination);
+  const mimeTypes=['audio/webm;codecs=opus','audio/webm','audio/ogg;codecs=opus'];
+  const mimeType=mimeTypes.find(t=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t));
+  recorder=new MediaRecorder(capture.stream,mimeType?{mimeType}:undefined);
+  const chunks=[];recorder.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+  const stopped=new Promise((resolve,reject)=>{recorder.onstop=resolve;recorder.onerror=e=>reject(e.error||Error('Video audio capture failed.'))});
+  const playbackEnded=new Promise((resolve,reject)=>{video.onended=()=>{if(recorder.state!=='inactive')recorder.stop();resolve()};video.onerror=()=>{if(recorder.state!=='inactive')recorder.stop();reject(Error('The video stopped before its audio could be extracted.'))}});
+  recorder.start(500);await ctx.resume();await video.play();await playbackEnded;await stopped;
+  const recording=new Blob(chunks,{type:recorder.mimeType||'audio/webm'});
+  if(!recording.size)throw Error('No audio was captured from the video. Check that it contains an audio track.');
+  const buf=await ctx.decodeAudioData(await recording.arrayBuffer());
+  return await audioBufferToMono(buf);
+ }finally{
+  try{if(recorder&&recorder.state!=='inactive')recorder.stop();video?.pause();if(video)video.removeAttribute('src');video?.load()}catch{}
+  if(ctx&&ctx.state!=='closed')await ctx.close().catch(()=>{});
+  if(url)URL.revokeObjectURL(url);
+ }
+}
+async function decode(b){
+ const ext=(b.name||'').split('.').pop().toLowerCase(),type=b.type||'';
+ const isVideo=type.startsWith('video/')||['mp4','mov','mkv','avi','m4v'].includes(ext)||(ext==='webm'&&type.startsWith('video/'));
+ if(isVideo){
+  try{return await extractVideoAudio(b)}catch(e){
+   const detail=e?.message||String(e);
+   if(/No audio was captured|cannot play this video|cannot extract audio|duration could not be read|cannot extract audio from video/i.test(detail))throw e;
+   try{return await decodeAudioBlob(b)}catch{}
+   throw Error('Could not extract speech audio from this video. Try MP4 (H.264/AAC), or export its audio as MP3/WAV/M4A. Details: '+detail);
+  }
+ }
+ return await decodeAudioBlob(b);
+}
+let asr=null,asrM='',transformersLib=null;
+const TranscriptionAgent={
+ async loadLibrary(){
+  if(transformersLib)return transformersLib;
+  const sources=['https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1','https://esm.sh/@huggingface/transformers@3.8.1?bundle'];
+  const errors=[];
+  for(const source of sources){try{const lib=await import(source);if(typeof lib.pipeline!=='function')throw Error('The speech library did not expose its pipeline function.');transformersLib=lib;return lib}catch(e){errors.push((source.includes('jsdelivr')?'jsDelivr':'esm.sh')+': '+(e?.message||e))}}
+  throw Error('The speech engine could not load from either CDN. Check your internet connection, disable strict content blockers for this page, and reload. If you opened the app as file://, run it through a local web server. Details: '+errors.join(' | '));
+ },
+ async getModel(model){
+  if(asr&&asrM===model)return asr;
+  const lib=await this.loadLibrary();
+  try{
+   status('Loading speech model… the first download can take a few minutes');
+   asr=await lib.pipeline('automatic-speech-recognition',model,{progress_callback:p=>{
+    if(p.status==='progress')status('Downloading speech model '+Math.round(p.progress)+'% — keep this tab open');
+    else if(p.status==='initiate')status('Preparing speech model files…');
+   }});
+   asrM=model;return asr;
+  }catch(e){asr=null;asrM='';throw Error('The speech model could not be downloaded or initialized ('+model+'). Check access to huggingface.co, available memory, and your browser cache. Details: '+(e?.message||e))}
+ },
+ async transcribeCloud(file){
+  const key=(CFG().gq||'').trim();
+  if(!key)throw Error('Fast cloud transcription is not configured yet. Open Settings and add your Groq API key, or switch Transcription engine to Browser mode.');
+  if(file.size>25*1024*1024)throw Error('This file is larger than the 25 MB upload limit for the fast transcription route. Use a smaller/compressed MP4, MP3, M4A or WAV file, or switch to Browser mode.');
+  const langMap={english:'en',tamil:'ta',hindi:'hi'},lang=langMap[$('#lang')?.value]||'en';
+  status('Sending the recording to fast cloud transcription…');
+  const form=new FormData();
+  form.append('file',file,file.name||'speech-upload.mp4');
+  form.append('model','whisper-large-v3-turbo');
+  form.append('language',lang);
+  form.append('response_format','verbose_json');
+  form.append('timestamp_granularities[]','word');
+  form.append('temperature','0');
+  let response;
+  try{response=await fetch('https://api.groq.com/openai/v1/audio/transcriptions',{method:'POST',headers:{Authorization:'Bearer '+key},body:form})}
+  catch(e){throw Error('Could not reach the fast transcription service. Check your connection or browser content blockers. Details: '+(e?.message||e))}
+  let data={};try{data=await response.json()}catch{}
+  if(!response.ok){
+   const raw=data?.error?.message||data?.message||('HTTP '+response.status);
+   if(response.status===401||response.status===403)throw Error('The Groq API key was rejected. Check the key in Settings.');
+   if(response.status===413)throw Error('The file is too large for this transcription request. Compress it or use a shorter recording.');
+   if(response.status===429)throw Error('The transcription service rate limit was reached. Wait a moment and try again.');
+   throw Error('Fast transcription service error: '+raw);
+  }
+  let words=[];
+  if(Array.isArray(data.words))words=data.words.map(w=>({word:String(w.word||w.text||'').trim(),start:Number(w.start),end:Number(w.end)})).filter(w=>w.word&&Number.isFinite(w.start));
+  if(!words.length&&Array.isArray(data.segments)){
+   for(const seg of data.segments){const tokens=String(seg.text||'').trim().split(/\s+/).filter(Boolean);if(!tokens.length)continue;const a=Number(seg.start)||0,b=Number(seg.end)||a+tokens.length*.35,total=tokens.reduce((n,t)=>n+t.length,0)||tokens.length;let t=a;for(const token of tokens){const span=Math.max(.06,(b-a)*token.length/total);words.push({word:token,start:t,end:Math.min(b,t+span)});t+=span}}
+  }
+  if(!words.length&&String(data.text||'').trim()){
+   const tokens=String(data.text).trim().split(/\s+/);let t=0;words=tokens.map(word=>{const start=t;t+=.35;return{word,start,end:t}});
+  }
+  if(!words.length)throw Error('The fast transcription service returned no words. Check that the recording has audible speech and the selected language is correct.');
+  return words;
+ },
+ async transcribe(samples){
+  const model=$('#model').value,lang=$('#lang').value,engine=await this.getModel(model);
+  status('Transcribing inside your browser… long recordings take a few minutes; keep this tab open');
+  let result;
+  try{result=await engine(samples,{return_timestamps:'word',chunk_length_s:30,stride_length_s:5,...(model.endsWith('.en')?{}:{language:lang,task:'transcribe'})})}
+  catch(e){const msg=e?.message||String(e);if(/fetch failed|network|failed to fetch/i.test(msg))throw Error('The speech model ran into a network fetch failure while transcribing. Check your connection and reload the page. Details: '+msg);throw Error('Speech recognition failed: '+msg)}
+  if(Array.isArray(result))result=result[0]||{};
+  const chunks=Array.isArray(result?.chunks)?result.chunks:[];
+  let words=chunks.map(c=>{const ts=c.timestamp||[],start=Number(ts[0]),end=Number(ts[1]);return{word:String(c.text||'').trim(),start:Number.isFinite(start)?Math.max(0,start):0,end:Number.isFinite(end)&&end>=start?end:(Number.isFinite(start)?start+.3:.3)}}).filter(w=>w.word);
+  // Some model/browser combinations return plain text even when word timestamps were requested.
+  // In that case, preserve a usable transcript with approximate timestamps instead of dropping it.
+  if(!words.length&&result?.text?.trim()){
+   const tokens=result.text.trim().split(/\s+/),duration=samples.length/16000,total=tokens.reduce((n,w)=>n+w.length,0)||tokens.length;let t=0;
+   words=tokens.map(word=>{const span=Math.max(.12,duration*word.length/total),start=t;t+=span;return{word,start:Math.min(start,duration),end:Math.min(t,duration)}});
+  }
+  if(!words.length)throw Error('The speech model returned no transcript. Check that the file contains audible speech and that the selected language is correct.');
+  return words;
+ }
+};
+async function transcribe(x){return TranscriptionAgent.transcribe(x)}
+const DR={presence:'Anchor drill: sit tall, eye on the lens, speak 1 minute at an unhurried pace and finish every sentence at full volume.',volume:'Back-wall drill: talk to someone 5 m behind the camera; end each sentence as loud as you started it.',clarity:'Over-articulation drill: read a paragraph exaggerating word endings, then repeat at 70%; record in a quieter room.',variety:'Emphasis marking: underline 3 key words per paragraph and say them louder and slower.',pace:'Marked-up script: pause 0.5 s at "/" and 1 s at "//"; aim for 130–160 WPM.',pauses:'Pre-think drill: decide the first 3 words and last word of each sentence before you speak.',fillers:'Silent swap: replace every um/uh/like with a closed-mouth pause; re-record a 60 s answer.',connectors:'Ban list: swap "but" for "however/yet" or split the sentence; max 2 per 90 seconds.',sentences:'PREP: Point first, Reason, Example, Point again; delete every "I think / just / kind of".'};
+const pack=r=>`Topic: ${r.topic}\nDuration: ${r.dur} min\nMetrics: ${JSON.stringify(r.m)}\nScores (1-10): ${JSON.stringify(r.sc)}\nSwallowed words (much quieter than their sentence): ${JSON.stringify(r.low.slice(0,15).map(o=>[o.at,o.word,o.conf]))}\nBiggest hesitation gaps: ${JSON.stringify(r.hes.slice(0,8).map(o=>[o.at,o.gap.toFixed(2),o.ctx,o.filled?'voiced (um/uh)':'silent']))}\nTrailing-off sentences: ${JSON.stringify(r.tr.slice(0,5).map(o=>[o.at,o.text]))}\n\nTRANSCRIPT\n${lines(r).join('\n')}`;
+function localCoach(r){const m=r.m,s=r.sc,h=(t,a)=>'<h4>'+t+'</h4>'+a.filter(Boolean).map(x=>'• '+x).join('<br>'),W3=Object.keys(s).filter(k=>s[k]!=null).sort((a,b)=>s[a]-s[b]).slice(0,3);
+ const long=[...r.S].sort((a,b)=>b.length-a.length).slice(0,2).filter(x=>x.length>22).map(x=>'Split this '+x.length+'-word sentence ['+mmss(x[0].start)+']: "'+esc(x.map(w=>w.word).join(' ').slice(0,130))+'…" — one idea per sentence, verb early.');
+ return h('Confidence & presence',[`Confidence ${r.ci}/10. ${r.ci>=7.5?'Strong overall — now polish the details below.':r.ci>=5.5?'Solid base, with habits that still dilute your authority.':'Your delivery is undercutting your message; start with the plan at the bottom.'}`,
+  m.wpm<115?`You speak at ${m.wpm} WPM — slow enough to sound unsure. Aim for 130–160 and use deliberate pauses instead of slow words.`:m.wpm>175?`You speak at ${m.wpm} WPM — rushing makes you take less space. Slow to 130–160 and pause after each key point.`:`Pace is in a good band (${m.wpm} WPM).`,
+  m.hesPm>3?`${m.hesPm} mid-sentence hesitation gaps per minute (target 1 or fewer). Decide the first words of each sentence before you open your mouth.`:null,
+  m.delPm<4?`Only ${m.delPm} deliberate pauses per minute — pause 0.5–1 s after every sentence so ideas can land.`:null])
+ +h('Voice clarity',[`Loudness ${m.meanDb} dB, dynamic range ${m.dyn} dB${m.snr!=null?', voice-over-noise gap '+m.snr+' dB':''}.`,m.trPct>15?`${m.trPct}% of your sentences fade out at the end (${r.tr.slice(0,3).map(o=>o.at).join(', ')}). Finish every sentence as loud as you started it.`:'Your sentence endings stay strong.',r.low.length?`Words you swallowed: ${[...r.low].sort((a,b)=>b.conf-a.conf).slice(0,6).map(o=>'"'+esc(o.word)+'" ['+o.at+']').join(', ')}. Re-say each slowly with full consonants.`:null,m.dyn<10?'Your volume barely changes — say key words 20% louder and slower for emphasis.':null,m.pitch!=null&&m.pitch<2.5?'Your pitch is flat; mark 3 key words per paragraph and lift your pitch on them.':null])
+ +h('Fillers & connectors',[`${m.hardP} per 100 words are um/uh-type fillers (${m.filledPauses} voiced pauses detected) and ${m.softP} per 100 are soft fillers (like, so, you know…).`,`"But" appears ${m.butP} per 100 words and ${m.csPct}% of sentences start with But/So/And${m.butP>1.5||m.csPct>20?' — a clear habit. Use "however", "yet", or end the sentence and start fresh.':'.'}`,m.hardP>1.5?'Replace each um/uh with a silent closed-mouth pause — silence sounds confident, fillers sound unsure.':null])
+ +h('Sentences',[...long,m.hedP>1.5?`Hedging words (just, maybe, probably, guess) appear ${m.hedP} per 100 words — strike them.`:null,`Average sentence is ${m.avgSL} words (good range 10–20).`])
+ +h('Public-speaking upgrades',['Open with your point in the first sentence; never warm up with filler.','Use the 3-part shape: point, reason, example — then restate the point to close.','Keep your eyes on the lens; plant your hands and use one deliberate gesture per key point.','End with a clear closing line, then hold the silence for 2 seconds.'])
+ +h("Tomorrow's 10-minute plan",W3.map((k,i)=>'<b>'+['3','3','4'][i]+' min — '+DIMS[k]+':</b> '+DR[k]))}
+async function claude(msg,el,max=2000){const k=CFG().an;if(!k){el.innerHTML='<span class=mu>Add your Anthropic key in Settings to get Claude\'s coaching.</span>';return}
+ el.innerHTML='<span class=spin></span> Claude is coaching you…';
+ try{const x=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'x-api-key':k,'anthropic-version':'2023-06-01','content-type':'application/json','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-sonnet-5-5',max_tokens:max,system:SYS,messages:[{role:'user',content:msg}]})}),j=await x.json();
+  el.innerHTML=x.ok?md(j.content.map(c=>c.text||'').join('')):'Claude error: '+esc(j.error?.message||x.status)}catch(e){el.textContent='Claude error: '+e.message}}
+
+function analyze(W,x){
+ const n=W.length,secs=x.length/16e3,mins=secs/60,tk=W.map(w=>cl(w.word)),per=c=>100*c/n,S=[];let cu=[];
+ for(const w of W){cu.push(w);if(/[.!?]$/.test(w.word)){S.push(cu);cu=[]}}cu.length&&S.push(cu);
+ const hes=[],lng=[],hi=new Set(),fT=[];let del=0,sp=0;
+ for(let i=0;i<n;i++){sp+=W[i].end-W[i].start;if(HARD.has(tk[i]))fT.push(W[i].start);if(i==n-1)break;const g=W[i+1].start-W[i].end;sp+=Math.min(Math.max(g,0),.35);if(g<.35)continue;const e=/[.!?]$/.test(W[i].word),c=W[i].word.endsWith(',');
+  if(g>=2)lng.push({at:mmss(W[i].end),gap:g});else if((e&&g>=.5)||(c&&g<=.8))del++;else{hes.push({t:W[i].end,at:mmss(W[i].end),gap:g,ctx:W[i].word+' … '+W[i+1].word});hi.add(i)}}
+ let hard=fT.length;let soft=tk.filter(t=>SOFT.has(t)).length;for(let i=0;i<n-1;i++)if(MULTI.includes(tk[i]+' '+tk[i+1]))soft++;
+ const but=tk.filter(t=>t==='but').length,hed=tk.filter(t=>HEDGE.has(t)).length,cs=S.filter(s=>['but','and','so'].includes(cl(s[0].word))).length,csPct=100*cs/S.length,avgSL=n/S.length;
+ let low=[],filled=0;const mc=null;
+ const hop=160,F=Math.floor((x.length-400)/hop),db=new Float32Array(F),mk=new Uint8Array(F);
+ for(let f=0;f<F;f++){let s=0;const o=f*hop;for(let j=0;j<400;j++){const v=x[o+j];s+=v*v}db[f]=20*Math.log10(Math.sqrt(s/400)+1e-6)}
+ for(const w of W)for(let f=Math.floor(w.start*100);f<=Math.min(Math.floor(w.end*100),F-1);f++)mk[f]=1;
+ const sv=[],ns=[];for(let f=0;f<F;f++)(mk[f]?sv:ns).push(db[f]);const pc=(a,p)=>{const b=[...a].sort((u,v)=>u-v);return b[Math.floor(p*(b.length-1))]};
+ const mDb=avg(sv),dyn=pc(sv,.9)-pc(sv,.1),snr=ns.length>20?mDb-pc(ns,.5):null;
+ const seg=(a,b)=>{let s=0,c=0;for(let f=Math.floor(a*100);f<Math.min(Math.floor(b*100),F);f++)if(mk[f]){s+=db[f];c++}return c?s/c:null};
+ const raw=(a,b)=>{let s=0,c=0;for(let f=Math.floor(a*100);f<Math.min(Math.floor(b*100),F);f++){s+=db[f];c++}return c?s/c:-99};
+ for(const o of hes)if(raw(o.t+.05,o.t+o.gap-.05)>=mDb-14){o.filled=1;filled++;hard++;fT.push(o.t+o.gap/2)}
+ for(const s of S){const ds=s.map(w=>seg(w.start,w.end)),sm=avg(ds);s.forEach((w,j)=>{if(ds[j]!=null&&sm!=null&&ds[j]<sm-10&&cl(w.word).length>=3)low.push({at:mmss(w.start),word:w.word,conf:r1(sm-ds[j]),i:W.indexOf(w)})})}
+ let ls=0;const tr=[];for(const s of S){if(s.length<5)continue;ls++;const a=s[0].start,b=s[s.length-1].end,cut=b-.25*(b-a),h=seg(a,cut),t=seg(cut,b);if(h!=null&&t!=null&&h-t>=6)tr.push({t:a,at:mmss(a),drop:h-t,text:s.map(w=>w.word).join(' ').slice(0,80)})}
+ const f0=[],Wn=640,cor=new Float32Array(230);
+ for(let i=0;i+Wn+230<x.length;i+=800){if(!mk[Math.floor(i/160)])continue;let e=0;for(let j=0;j<Wn;j++)e+=x[i+j]*x[i+j];if(e<.0004*Wn)continue;let best=0;for(let l=40;l<=228;l++){let s=0;for(let j=0;j<Wn;j++)s+=x[i+j]*x[i+j+l];cor[l]=s;if(s>best)best=s}if(best/e<.5)continue;for(let l=41;l<228;l++)if(cor[l]>=.85*best&&cor[l]>=cor[l-1]&&cor[l]>=cor[l+1]){f0.push(16000/l);break}}
+ let pitch=null;if(f0.length>30){const m=[...f0].sort((a,b)=>a-b)[f0.length>>1],s=f0.map(v=>12*Math.log2(v/m)),mu=avg(s);pitch=Math.sqrt(avg(s.map(v=>(v-mu)**2)))}
+ const wf=[];for(let b=0;b<700;b++){let p=-99;for(let f=Math.floor(b*F/700);f<Math.floor((b+1)*F/700);f++)p=Math.max(p,db[f]);wf.push(Math.min(1,Math.max(.03,(p+55)/50)))}
+ const wpm=n/mins,hesPm=hes.length/mins,delPm=del/mins,trPct=ls?100*tr.length/ls:0;
+ const m={wpm:r1(wpm),articulationWpm:r1(n/(sp/60)),hardP:r2(per(hard)),softP:r2(per(soft)),butP:r2(per(but)),hesPm:r1(hesPm),delPm:r1(delPm),longSilences:lng.length,meanDb:r1(mDb),dyn:r1(dyn),snr:r1(snr),pitch:r2(pitch),trPct:r1(trPct),csPct:r1(csPct),avgSL:r1(avgSL),hedP:r2(per(hed)),asrConf:r2(mc),unclearP:r2(per(low.length)),filledPauses:filled};
+ const pace=interp(wpm,B.wpm),hS=interp(hesPm,B.hes),dS=interp(delPm,B.del),vS=avg([interp(mDb,B.vol),interp(trPct,B.tr)]),sc={};
+ sc.presence=avg([pace,dS,vS,hS]);sc.volume=vS;sc.clarity=avg([interp(mc,B.cf),interp(m.unclearP,B.lw),interp(snr,B.snr),interp(trPct,B.tr)]);sc.variety=avg([interp(pitch,B.pit),interp(dyn,B.dyn)]);sc.pace=pace;sc.pauses=avg([hS,dS]);
+ sc.fillers=avg([interp(m.hardP,B.hard),interp(m.softP,B.soft)]);sc.connectors=avg([interp(m.butP,B.but),interp(csPct,B.cs)]);sc.sentences=avg([interp(avgSL,B.sl),interp(m.hedP,B.hed)]);
+ for(const k in sc)sc[k]=r1(sc[k]);
+ return{W,S,m,sc,secs,dur:r1(mins),hes,lng,tr,low,hi,fT,wf,ci:r1(.2*sc.presence+.2*sc.volume+.15*sc.clarity+.1*sc.variety+.1*sc.pace+.15*sc.pauses+.1*sc.fillers),cl:sc.clarity,fl:r1(avg([sc.pace,sc.pauses,sc.fillers,sc.connectors,sc.sentences]))}}
+
+const lines=r=>r.S.map(s=>'['+mmss(s[0].start)+'] '+s.map(w=>w.word).join(' '));
+const ring=(v,l)=>`<div class=ring><svg viewBox="0 0 120 120"><defs><linearGradient id="rg${l[0]}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--c1)"/><stop offset="1" stop-color="var(--c3)"/></linearGradient></defs><circle cx="60" cy="60" r="52" fill="none" stroke="var(--ln)" stroke-width="9"/><circle cx="60" cy="60" r="52" fill="none" stroke="url(#rg${l[0]})" stroke-width="9" stroke-linecap="round" stroke-dasharray="${(326.7*(v||0)/10).toFixed(1)} 327" transform="rotate(-90 60 60)"/></svg><b>${v??'–'}</b><span>${l}</span></div>`;
+function wave(r){const c=$('#wf'),d=devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;c.width=w*d;c.height=h*d;const g=c.getContext('2d');g.scale(d,d);const cs=getComputedStyle(document.documentElement),V=k=>cs.getPropertyValue(k).trim(),bw=w/r.wf.length,X=t=>t/r.secs*w;
+ g.globalAlpha=.35;g.fillStyle=V('--a');r.hes.forEach(o=>g.fillRect(X(o.t),0,Math.max(3,X(o.gap)),h));g.globalAlpha=.85;g.fillStyle=V('--c3');r.wf.forEach((v,i)=>g.fillRect(i*bw,h/2-v*h/2,Math.max(1,bw-1),v*h));g.globalAlpha=1;g.fillStyle=V('--r');r.fT.forEach(t=>g.fillRect(X(t),0,2,h));g.fillStyle=V('--c2');r.tr.forEach(o=>g.fillRect(X(o.t),h-5,34,5))}
+function show(r){const m=r.m,T=[['Pace',m.wpm+' WPM',interp(m.wpm,B.wpm)],['Hard fillers',m.hardP+' /100',interp(m.hardP,B.hard)],['Soft fillers',m.softP+' /100',interp(m.softP,B.soft)],['"But"',m.butP+' /100',interp(m.butP,B.but)],['Hesitation gaps',m.hesPm+' /min',interp(m.hesPm,B.hes)],['Swallowed words',m.unclearP+' /100',interp(m.unclearP,B.lw)],['Voiced pauses (um/uh)',m.filledPauses+'',null],['Loudness',m.meanDb+' dB',interp(m.meanDb,B.vol)],['Trailing off',m.trPct+'%',interp(m.trPct,B.tr)],['Pitch variation',m.pitch==null?'–':m.pitch+' st',interp(m.pitch,B.pit)],['Noise (SNR)',m.snr==null?'–':m.snr+' dB',interp(m.snr,B.snr)],['Avg sentence',m.avgSL+' words',interp(m.avgSL,B.sl)]];
+ const tx=r.S.map(s=>`<div><span class=mu>[${mmss(s[0].start)}]</span> `+s.map(w=>{const i=r.W.indexOf(w),t=cl(w.word),c=HARD.has(t)?'fh':t=='but'?'fb':SOFT.has(t)?'fs':'';return`<span class="w ${c} ${r.low.some(o=>o.i==i)&&!c?'lc':''}" data-i="${i}">${esc(w.word)}</span>`+(r.hi.has(i)?' <span class=gp>⏸</span>':'')}).join(' ')+'</div>').join('');
+ $('#res').innerHTML=`<div class=card><h2>${esc(r.topic)} <small class=mu>· ${r.dur} min</small></h2><video id="md" controls src="${r.url}"></video><canvas id="wf"></canvas><p class=mu style="font-size:13px">Waveform: <span class=dn>▮</span> fillers · <span style="color:var(--a)">▮</span> hesitation gaps · <span style="color:var(--c2)">▬</span> trailing off. Click it to jump.</p></div>
+ <div class=card><div class=rings>${ring(r.ci,'Confidence')}${ring(r.cl,'Voice clarity')}${ring(r.fl,'Fluency')}</div></div>
+ <div class="two"><div class=card><h2>Scorecard</h2>${Object.keys(DIMS).map(k=>`<div>${DIMS[k]}<b style="float:right">${r.sc[k]??'–'}</b><div class=bar><i style="width:${(r.sc[k]||0)*10}%;background:${colv(r.sc[k])}"></i></div></div>`).join('')}</div>
+ <div class=card><h2>Measurements</h2><div class=grid>${T.map(t=>`<div class="m ${col(t[2])}"><small>${t[0]}</small><b>${t[1]}</b></div>`).join('')}</div></div></div>
+ ${r.low.length?`<div class=card><h2>Words you swallowed</h2><p class=mu>These were spoken much quieter than the rest of their sentence — usually mumbled or trailed-off words.</p><table>${[...r.low].sort((a,b)=>b.conf-a.conf).slice(0,10).map(o=>`<tr><td>${o.at}</td><td><b>${esc(o.word)}</b></td><td>${o.conf} dB quieter</td></tr>`).join('')}</table></div>`:''}
+ <div class=card><h2>Your coaching</h2><div id="co"></div><div class=row style="margin-top:14px"><button class=btn id=cc>Copy report for Claude</button><button class=btn id=ck>Deeper coaching via Claude API</button></div><p class=mu style="font-size:13px">The coaching above is built in and free. “Copy report for Claude” lets you paste the full report into your Claude Project for deeper rewrites. The API button needs your own Anthropic key.</p></div>
+ <div class=card><h2>Transcript</h2><p class=mu style="font-size:13px">Click any word to play from there. <span class="w fh">hard filler</span> <span class="w fs">soft filler</span> <span class="w fb">but</span> <span class="w lc">unclear</span></p><div class=tr>${tx}</div><div class=row style="margin-top:14px"><button class=btn id=d1>Download .txt</button><button class=btn id=d2>Download .srt</button><button class=btn id=d3>Download Word (.doc)</button><button class=btn id=d4>Copy transcript</button></div></div>`;
+ const v=$('#md'),ws=$$('.w[data-i]');wave(r);$('#wf').onclick=e=>{v.currentTime=e.offsetX/$('#wf').clientWidth*r.secs;v.play()};
+ ws.forEach(s=>s.onclick=()=>{v.currentTime=r.W[s.dataset.i].start;v.play()});let last=null;v.ontimeupdate=()=>{let i=r.W.findIndex(w=>w.end>=v.currentTime);last&&last.classList.remove('now');last=ws[i]||null;last&&last.classList.add('now')};
+ $('#d1').onclick=()=>dl((r.name||'transcript')+'.txt',lines(r).join('\n'));$('#d2').onclick=()=>dl((r.name||'transcript')+'.srt',r.S.map((s,i)=>{const t=x=>p2(Math.floor(x/3600))+':'+p2(Math.floor(x%3600/60))+':'+p2(Math.floor(x%60))+','+String(Math.floor(x%1*1000)).padStart(3,'0');return(i+1)+'\n'+t(s[0].start)+' --> '+t(s.at(-1).end)+'\n'+s.map(w=>w.word).join(' ')+'\n'}).join('\n')); $('#d3').onclick=()=>dl((r.name||'transcript')+'.doc','<html><head><meta charset="utf-8"></head><body style="font-family:Calibri"><h2>'+esc(r.topic)+'</h2>'+lines(r).map(l=>'<p>'+esc(l)+'</p>').join('')+'</body></html>');$('#d4').onclick=()=>{navigator.clipboard.writeText(lines(r).join('\n'));$('#d4').textContent='Copied ✓'};
+ $('#co').innerHTML=localCoach(r);$('#cc').onclick=()=>{navigator.clipboard.writeText(SYS+'\n\n'+pack(r));$('#cc').textContent='Copied ✓ — paste into your Claude Project'};$('#ck').onclick=()=>claude(pack(r),$('#co'))}
+
+function transcriptGroups(W){const groups=[];let current=[];for(const w of W){current.push(w);if(/[.!?]["'”’)]*$/.test(w.word.trim())){groups.push(current);current=[]}}if(current.length)groups.push(current);return groups}
+function transcriptText(W){return transcriptGroups(W).map(g=>'['+mmss(g[0].start)+'] '+g.map(w=>w.word).join(' ')).join('\n')}
+function transcriptSrt(W){return transcriptGroups(W).map((g,i)=>{const stamp=x=>p2(Math.floor(x/3600))+':'+p2(Math.floor(x%3600/60))+':'+p2(Math.floor(x%60))+','+String(Math.floor((x%1)*1000)).padStart(3,'0');return(i+1)+'\n'+stamp(g[0].start)+' --> '+stamp(g[g.length-1].end)+'\n'+g.map(w=>w.word).join(' ')+'\n'}).join('\n')}
+let pendingAnalysis=null;
+function showTranscriptOnly(W,topic,name){
+ const title=topic||name||'Speech transcript',base=String(name||'transcript').replace(/\.[^.]+$/,'').replace(/[\\/:*?"<>|]/g,'_')||'transcript';
+ const rows=transcriptGroups(W).map(g=>'<div><span class=mu>['+mmss(g[0].start)+']</span> '+g.map(w=>esc(w.word)).join(' ')+'</div>').join('');
+ const analysisAction=pendingAnalysis&&pendingAnalysis.W===W?'<button class="btn pri" id=txAnalyze>Continue to full speech analysis</button>':'';
+ $('#res').innerHTML='<div class=card><h2>Transcript Agent · Transcript ready</h2><p class=mu>'+esc(title)+' · '+W.length+' recognized words. Your transcript is ready to download. Full voice analysis is optional and can take longer because it measures the original audio.</p><div class=tr>'+rows+'</div><div class=row style="margin-top:14px"><button class=btn id=tx1>Download .txt</button><button class=btn id=tx2>Download .srt</button><button class=btn id=tx3>Download Word (.doc)</button><button class=btn id=tx4>Copy transcript</button>'+analysisAction+'</div></div>';
+ $('#tx1').onclick=()=>dl(base+'.txt',transcriptText(W));
+ $('#tx2').onclick=()=>dl(base+'.srt',transcriptSrt(W));
+ $('#tx3').onclick=()=>dl(base+'.doc','<html><head><meta charset="utf-8"></head><body style="font-family:Calibri"><h2>'+esc(title)+'</h2>'+transcriptText(W).split('\n').map(l=>'<p>'+esc(l)+'</p>').join('')+'</body></html>');
+ $('#tx4').onclick=async()=>{try{await navigator.clipboard.writeText(transcriptText(W));$('#tx4').textContent='Copied ✓'}catch{$('#tx4').textContent='Copy unavailable'}};
+ if(pendingAnalysis&&pendingAnalysis.W===W&&$('#txAnalyze'))$('#txAnalyze').onclick=continueSpeechAnalysis;
+}
+async function run(b,name){
+ if(busy)return;busy=true;let W=null,topic='';
+ try{
+  topic=$('#tp')?.value||name||'Speech transcript';
+  const engine=$('#engine')?.value||'groq';
+  if(engine==='groq'){
+   W=await TranscriptionAgent.transcribeCloud(b);
+   if(W.length<5)throw Error('Too few words detected — check the audio, file length, and selected language.');
+   pendingAnalysis={file:b,name,topic,W};
+   showTranscriptOnly(W,topic,name);
+   status('✓ Transcript ready. Download it now, or choose “Continue to full speech analysis” when you want the nine-part scorecard.');
+   return;
+  }
+  status('Reading your audio…');const x=await decode(b);
+  W=await transcribe(x);
+  if(W.length<5)throw Error('Too few words detected — check the audio, file length, and selected language.');
+  showTranscriptOnly(W,topic,name);status('Transcript ready. Measuring the nine speaking dimensions…');
+  await new Promise(r=>setTimeout(r,25));
+  cur=analyze(W,x);Object.assign(cur,{topic,name,date:new Date().toISOString().slice(0,10),url:URL.createObjectURL(b)});
+  const h=H();h.push({id:Date.now(),date:cur.date,topic:cur.topic,dur:cur.dur,sc:cur.sc,ci:cur.ci,cl:cur.cl,fl:cur.fl,m:cur.m});saveH(h);pendingAnalysis=null;status('');show(cur);
+ }catch(e){
+  const msg=e?.message||String(e);
+  if(W&&W.length){pendingAnalysis={file:b,name,topic,W};showTranscriptOnly(W,topic,name);status('✓ Transcript is ready. '+esc(msg))}
+  else status('⚠ '+esc(msg));
+ }finally{busy=false}
+}
+async function continueSpeechAnalysis(){
+ if(busy||!pendingAnalysis)return;busy=true;const job=pendingAnalysis;
+ try{
+  status('Preparing the original audio for the nine-part scorecard… this can take as long as the video. Your transcript remains available.');
+  const x=await decode(job.file);
+  cur=analyze(job.W,x);Object.assign(cur,{topic:job.topic,name:job.name,date:new Date().toISOString().slice(0,10),url:URL.createObjectURL(job.file)});
+  const h=H();h.push({id:Date.now(),date:cur.date,topic:cur.topic,dur:cur.dur,sc:cur.sc,ci:cur.ci,cl:cur.cl,fl:cur.fl,m:cur.m});saveH(h);pendingAnalysis=null;status('');show(cur);
+ }catch(e){
+  const msg=e?.message||String(e);showTranscriptOnly(job.W,job.topic,job.name);status('✓ Transcript is safe. Full speech analysis could not finish: '+esc(msg));
+ }finally{busy=false}
+}
+async function lib(){const c=CFG(),el=$('#ghl');if(!el)return;if(!c.gt||!c.repo){el.innerHTML='<p class=mu>Add your GitHub token and repo in Settings.</p>';return}
+ try{const r=await fetch(`https://api.github.com/repos/${c.repo}/contents/${c.path||'recordings'}`,{headers:{Authorization:'Bearer '+c.gt,Accept:'application/vnd.github+json'}});if(!r.ok)throw Error(r.status==404?'Repo or folder not found — check the repo name, folder and token access.':'GitHub '+r.status);
+  GH=(await r.json()).filter(f=>f.type=='file'&&/\.(mp4|mov|webm|mkv|m4a|mp3|wav|aac|ogg|flac)$/i.test(f.name));drawLib()}catch(e){el.innerHTML='<p class=dn>'+esc(e.message)+'</p>'}}
+function drawLib(){const q=($('#sq').value||'').toLowerCase(),seen=JSON.parse(localStorage.getItem('sc_seen')||'[]'),l=GH.filter(f=>f.name.toLowerCase().includes(q));
+ $('#ghl').innerHTML=l.length?l.map(f=>`<div class=file><div><b>${esc(f.name)}</b> ${seen.includes(f.sha)?'':'<span class=new>NEW</span>'}<br><small class=mu>${(f.size/1e6).toFixed(1)} MB</small></div><button class="btn pri" data-n="${esc(f.name)}">Transcribe</button></div>`).join(''):'<p class=mu>No matching files.</p>';
+ $$('[data-n]').forEach(b=>b.onclick=()=>pick(GH.find(f=>f.name==b.dataset.n)))}
+async function pick(f){if(busy)return;try{const c=CFG();status('Fetching from your private GitHub repo…');const r=await fetch(f.url,{headers:{Authorization:'Bearer '+c.gt,Accept:'application/vnd.github.raw+json'}});if(!r.ok)throw Error('GitHub returned HTTP '+r.status+'. Check the repository, token permissions, and file size.');const b=Object.assign(new Blob([await r.blob()],{type:MT[f.name.split('.').pop().toLowerCase()]||''}),{name:f.name}),s=JSON.parse(localStorage.getItem('sc_seen')||'[]');s.push(f.sha);localStorage.setItem('sc_seen',JSON.stringify(s));run(b,f.name)}catch(e){status('⚠ Could not fetch the GitHub file. Check your connection and token access. '+esc(e.message||e))}}
+
+function vS(){$('#v').innerHTML=`<section class=hero><small>Your private studio</small><h1>Bhavesh Personal Speaking Coach</h1><p>Drop in a recording. Get a word-perfect transcript, a measured read on your confidence, clarity and fluency, and coaching that tells you exactly what to fix next.</p></section>
+ <div id=wheel></div><div class=card><div class=row><div class=seg id=sg><button data-s=up class="${src=='up'?'on':''}">Upload a file</button><button data-s=gh class="${src=='gh'?'on':''}">From my GitHub folder</button></div><select id=engine title="Choose faster cloud transcription or browser-only mode"><option value=groq>Fast cloud transcription</option><option value=browser>Browser transcription · slower</option></select><select id=model><option value="Xenova/whisper-base.en">Fast · English (75 MB)</option><option value="Xenova/whisper-small.en">Accurate · English (250 MB)</option><option value="Xenova/whisper-small">Multilingual</option></select><select id=lang><option value=english>Language: English</option><option value=tamil>Tamil</option><option value=hindi>Hindi</option></select><input id=tp placeholder="Topic (e.g. Why I want to study finance)"></div>
+ <div id=upb style="display:${src=='up'?'block':'none'}"><div class=row><input id=f type=file accept="video/*,audio/*"><button class="btn pri" id=go>Analyze</button></div></div>
+ <div id=ghb style="display:${src=='gh'?'block':'none'}"><div class=row><input id=sq placeholder="Search your folder — press Enter to transcribe the first match"><button class=btn id=rf>Refresh</button></div><div id=ghl></div></div><p class=mu style="font-size:13px">Fast cloud transcription uses Groq Whisper Turbo and needs an API key in Settings; your recording is sent to that service for transcription. Browser mode keeps processing on this device but may be much slower because it downloads and runs a speech model locally. The fast cloud option finishes the transcript first; run the full nine-part scorecard only when you need it. The scorecard needs local audio measurements and can take longer for video files.</p><div id=stt class=stt></div></div><div id=res></div>`;
+ const syncEngine=()=>{if($('#model'))$('#model').style.display=$('#engine')?.value==='browser'?'':'none'};$('#engine').onchange=syncEngine;syncEngine();
+ $$('#sg button').forEach(b=>b.onclick=()=>{src=b.dataset.s;vS()});$('#go').onclick=()=>{const f=$('#f').files[0];f?run(f,f.name):status('Choose a file first.')};$('#rf').onclick=lib;
+ $('#sq').oninput=()=>GH.length&&drawLib();$('#sq').onkeydown=e=>{if(e.key=='Enter'){const q=$('#sq').value.toLowerCase(),f=GH.find(f=>f.name.toLowerCase().includes(q));f&&pick(f)}};
+ wheelInit();if(src=='gh')lib();if(cur)show(cur)}
+/* ===== Topic Wheel (added) ===== */
+const WC={'Entrepreneurship':['🚀',['Customer validation','Minimum viable product','Product-market fit','Pricing power','Unit economics','Customer acquisition cost','Bootstrapping','Fundraising and equity','Cofounder conflicts','Hiring your first employee','Building a brand','Cash flow management','Scaling vs. growing','Pivoting','Learning from failure','The business model canvas','Competitive moats','Distribution advantage','Franchising','Direct-to-consumer business','Subscription business','Marketplace business','Startup culture','Delegation','Finding a niche','Customer retention']],
+'Finance & Investing':['💰',['Compound interest','Inflation','Mutual funds','SIP investing','Stock market basics','Risk and return','Diversification','Emergency funds','Budgeting','Credit scores','Debt vs. leverage','Company valuation','Fixed deposits vs. equity','Gold as an investment','Real estate investing','Taxes for individuals','Insurance','Retirement planning','Financial statements','The balance sheet','Profit and loss','Cash vs. profit','Index funds','Behavioural finance','Time value of money','Wealth vs. income']],
+'Economics':['📈',['Supply and demand','Opportunity cost','Incentives','GDP','Interest rates','RBI and monetary policy','Fiscal deficit','Unemployment','Trade and tariffs','Exchange rates','Recession','Network effects','Economies of scale','Monopolies','Market failures','Sunk cost','Poverty and growth','Urbanisation','The gig economy','UPI and digital payments','Startups in the Indian economy','Globalisation','Productivity','Black swan events','Scarcity','The informal economy']],
+'Business & Strategy':['♟️',['Competitive advantage','Blue ocean strategy','SWOT analysis',"Porter's five forces",'First-mover advantage','Differentiation','Cost leadership','Market positioning','Strategic partnerships','Vertical integration','Disruption','Platform strategy','The Pareto principle','Long-term thinking','Strategic sacrifice','Execution over ideas','Risk management','Decisions under uncertainty','Game theory','The Tata Group','Amazon','Reliance Jio','Zerodha','Apple','Netflix','Nike']],
+'Sales & Marketing':['📣',['Storytelling in business','Branding','Pricing psychology','Negotiation','Social proof','Content marketing','Personal branding','Customer psychology','Word of mouth','Copywriting','The sales funnel','Customer service','Scarcity and urgency','Community building','Influencer marketing','Brand trust','Handling rejection','Cold outreach','Value propositions','Referral marketing','Market research','Packaging and presentation','SEO basics','Email marketing','Customer loyalty','Retail vs. online']],
+'AI & Technology':['🤖',['AI in finance','Fraud detection with AI','Algorithmic trading','Robo-advisors','Fintech','Blockchain','Cryptocurrency','Generative AI','Data-driven decisions','Automation','Cybersecurity','Open banking','AI and jobs','Prompt engineering','Machine learning basics','Big data','Digital India','No-code tools','The ethics of AI','AI credit scoring','Quantum computing','Cloud computing','Biotech meets AI','Health tech','Ed-tech','The future of money']],
+'Mindset & Thinking':['🧠',['First-principles thinking','Growth mindset','Deep work','Habits','Discipline vs. motivation','Resilience','Decision fatigue','Mental models','Critical thinking','Emotional intelligence','Fear of failure','Delayed gratification','Curiosity','Stoicism','Focus','Procrastination','Confidence','Self-awareness','Learning how to learn','Time management','The comfort zone','Regret minimisation','Journaling','Sleep and performance','Ego','Consistency']],
+'Leadership & Speaking':['🎤',['Public speaking','Active listening','Persuasion','Giving feedback','Team building','Leading without authority','Body language','Conflict resolution','Vision','Accountability','Mentorship','Networking','Storytelling for leaders','Asking good questions','Handling criticism','Clear writing','Trust','Team decision making','Motivating others','Empathy','Presentation structure','Humour in speaking','Pausing for impact','Voice modulation','Impromptu speaking','Ownership']],
+'Positive Impact':['🌱',['Financial literacy','Social enterprise','Ethical business','Sustainability','Women entrepreneurs','Rural entrepreneurship','Giving back','Access to education','Access to healthcare','Job creation','Microfinance','Mentoring the next generation','Clean energy','Waste to wealth','Community impact','Volunteering','Inclusive growth','Purpose-driven brands','Wildlife conservation','Youth skill building','Kindness at work','Fair pay','Honest marketing','Legacy','Generosity','Climate action']]};
+const WA=[{t:c=>`Explain ${c} in simple words to a 15-year-old`,l:'Beginner',m:2,q:c=>[`What is ${c}, in one sentence?`,'Which everyday example makes it click instantly?']},
+{t:c=>`Why does ${c} matter for a first-time entrepreneur?`,l:'Intermediate',m:2,q:c=>[`What goes wrong for a founder who ignores ${c}?`,'What is the first action you would take this week?']},
+{t:c=>`The biggest myth or mistake about ${c}`,l:'Intermediate',m:2,q:c=>[`What do most people wrongly believe about ${c}?`,'What is the truth, and what proof do you have?']},
+{t:c=>`Teach ${c} using one real-world example`,l:'Intermediate',m:3,q:c=>[`Which real company or person shows ${c} best?`,'What can the audience copy from that example?']},
+{t:c=>`Make the case for and against ${c}`,l:'Advanced',m:3,q:c=>[`What is the strongest argument for ${c}?`,'What is the strongest argument against, and where do you land?']},
+{t:c=>`How could ${c} change your life in the next 10 years?`,l:'Beginner',m:2,q:c=>[`Where does ${c} show up in your goals?`,'What one habit or decision would you change today?']}];
+const WL=c=>[`Find a one-line definition of ${c} and say it in your own words.`,'Find one real example (a company, a person or a news story).','Find one number, fact or date you can quote.','Plan your opening sentence and your closing sentence.'];
+const WT=[];Object.entries(WC).forEach(([cat,[ic,cs]])=>cs.forEach(c=>WA.forEach(a=>WT.push({id:WT.length,cat,ic,c,t:a.t(c),l:a.l,m:a.m,q:a.q(c)}))));
+let wcat='All',wrot=0,wlab=[],wbusy=false,wcur=null;
+const wst=()=>{try{return Object.assign({seen:[],done:[]},JSON.parse(localStorage.getItem('sc_wheel')||'{}'))}catch{return{seen:[],done:[]}}},wsv=s=>localStorage.setItem('sc_wheel',JSON.stringify(s)),wpool=()=>WT.filter(t=>wcat=='All'||t.cat==wcat),wrnd=a=>a[Math.floor(Math.random()*a.length)];
+function wTOD(){const d=Math.floor(Date.now()/864e5);return WT[(d*7919+13)%WT.length]}
+function wheelInit(){const el=$('#wheel');if(!el)return;const st=wst(),cats=['All',...Object.keys(WC)];
+ el.className='wh';el.innerHTML=`<div class=wh-top><div><small>Daily speaking practice</small><h2>Topic Wheel</h2></div><span class=sp>${WT.length.toLocaleString()} topics · ${st.done.length} completed</span></div>
+ <div class=chips id=wch>${cats.map(c=>`<button class="chip ${c==wcat?'on':''}" data-c="${c}">${c=='All'?'🎯 All topics':WC[c][0]+' '+c}</button>`).join('')}</div>
+ <div class=wh-body><div class=wh-stage><svg class=wh-ptr viewBox="0 0 30 38"><path d="M15 38 2 10Q0 2 8 1h14q8 1 6 9z" fill="var(--c1)" stroke="var(--bg)" stroke-width="3"/></svg><canvas id=wcv width=760 height=760></canvas><button class=wh-hub id=wsp>SPIN</button></div>
+ <div class=wh-res id=wrs></div></div>`;
+ $$('#wch .chip').forEach(b=>b.onclick=()=>{if(wbusy)return;wcat=b.dataset.c;wlab=[];wcur=null;wheelInit()});$('#wsp').onclick=wspin;wdraw();wshow(wcur,true)}
+function wdraw(){const cv=$('#wcv');if(!cv)return;const g=cv.getContext('2d'),S=cv.width,R=S/2-10,n=12,stp=Math.PI*2/n,cs=getComputedStyle(document.documentElement),V=k=>cs.getPropertyValue(k).trim(),cols=[V('--c1'),V('--c2'),V('--c3')];
+ g.clearRect(0,0,S,S);g.save();g.translate(S/2,S/2);
+ for(let i=0;i<n;i++){const a=wrot+i*stp;g.beginPath();g.moveTo(0,0);g.arc(0,0,R,a,a+stp);g.closePath();g.fillStyle=cols[i%3];g.globalAlpha=i%2?.82:.95;g.fill();g.globalAlpha=1;g.strokeStyle=V('--bg');g.lineWidth=4;g.stroke();
+  g.save();g.rotate(a+stp/2);g.fillStyle='#140c08';g.font='700 25px Inter,sans-serif';g.textAlign='right';g.textBaseline='middle';let t=(wlab[i]||'Spin me');if(t.length>20)t=t.slice(0,19)+'…';g.fillText(t,R-26,0);g.restore()}
+ g.beginPath();g.arc(0,0,R,0,Math.PI*2);g.strokeStyle=V('--ln');g.lineWidth=8;g.stroke();g.restore()}
+function wspin(){if(wbusy)return;const p=wpool(),st=wst();let fresh=p.filter(t=>!st.seen.includes(t.id));if(!fresh.length){st.seen=st.seen.filter(id=>!p.some(t=>t.id==id));fresh=p}
+ const pick=wrnd(fresh),k=Math.floor(Math.random()*12),stp=Math.PI*2/12;wlab=Array.from({length:12},()=>wrnd(p).c);wlab[k]=pick.c;st.seen.push(pick.id);wsv(st);
+ const tgt=-Math.PI/2-(k+.5)*stp,r0=wrot,d=(((tgt-r0)%(Math.PI*2))+Math.PI*2)%(Math.PI*2)+Math.PI*2*6,T=5200,t0=performance.now();wbusy=true;$('#wsp').disabled=true;
+ const f=now=>{const x=Math.min((now-t0)/T,1),e=1-Math.pow(1-x,4);wrot=r0+d*e;wdraw();if(x<1)requestAnimationFrame(f);else{wbusy=false;$('#wsp').disabled=false;$('#wsp').textContent='SPIN';wcur=pick;wshow(pick)}};requestAnimationFrame(f)}
+function wshow(t,init){const r=$('#wrs');if(!r)return;if(!t){const d=wTOD();r.innerHTML=`<div class=wh-empty><b>Spin to get today's topic</b><span>Learn it first, then speak on it and record it below.</span><button class=btn id=wtd style="margin-top:10px">Show topic of the day</button></div>`;$('#wtd').onclick=()=>{wcur=d;wshow(d)};return}
+ const dn=wst().done.includes(t.id);r.innerHTML=`<div class=tags><span class=tag>${t.ic} ${esc(t.cat)}</span><span class=tag>${t.l}</span><span class=tag>⏱ ${t.m} min talk</span></div><h3 class=tt>${esc(t.t)}</h3>
+ <div class=lb><b>📚 Learn before you speak</b><ol>${WL(t.c).map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div><div class=lb style="border-color:var(--c1)"><b style="color:var(--c1)">🎯 Answer these in your talk</b><ul>${t.q.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+ <div class=wh-act><button class="btn pri" id=wus>Use this topic</button><button class=btn id=wdn>${dn?'✓ Done (undo)':'Mark as done'}</button><button class=btn id=wtd>Topic of the day</button></div>`;
+ $('#wus').onclick=()=>{const i=$('#tp');if(i){i.value=t.t;i.focus();i.scrollIntoView({behavior:'smooth',block:'center'})}};
+ $('#wdn').onclick=()=>{const s=wst();s.done=dn?s.done.filter(i=>i!=t.id):[...s.done,t.id];wsv(s);wheelInit()};$('#wtd').onclick=()=>{wcur=wTOD();wshow(wcur)}}
+/* ===== end Topic Wheel ===== */
+function vP(){const h=H(),w=900,ht=230,X=i=>40+i*(w-60)/Math.max(h.length-1,1),Y=v=>ht-20-(v/10)*(ht-40),ln=(k,c)=>`<polyline fill="none" stroke="${c}" stroke-width="3" points="${h.map((e,i)=>X(i)+','+Y(e[k])).join(' ')}"/>`+h.map((e,i)=>`<circle cx="${X(i)}" cy="${Y(e[k])}" r="4" fill="${c}"/>`).join('');
+ $('#v').innerHTML=`<div class=card><h2>Your progress</h2>${h.length>1?`<svg viewBox="0 0 ${w} ${ht}" style="width:100%">${[0,5,10].map(v=>`<line x1="40" x2="${w-20}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--ln)"/><text x="8" y="${Y(v)+4}" fill="var(--mu)" font-size="12">${v}</text>`).join('')}${ln('ci','var(--c1)')}${ln('cl','var(--c3)')}${ln('fl','var(--c2)')}</svg><p class=mu><span style="color:var(--c1)">● Confidence</span> &nbsp; <span style="color:var(--c3)">● Voice clarity</span> &nbsp; <span style="color:var(--c2)">● Fluency</span></p>`:'<p class=mu>Analyze 2 or more recordings to see your trend.</p>'}</div>
+ <div class=card><h2>History</h2>${h.length?`<table><tr><th>Date</th><th>Topic</th><th>Conf.</th><th>Clarity</th><th>Fluency</th><th>WPM</th><th></th></tr>${[...h].reverse().map(e=>`<tr><td>${e.date}</td><td>${esc(e.topic)}</td><td>${e.ci}</td><td>${e.cl}</td><td>${e.fl}</td><td>${e.m.wpm}</td><td><button class=btn data-d="${e.id}">✕</button></td></tr>`).join('')}</table>`:'<p class=mu>Nothing yet.</p>'}<div class=row style="margin-top:14px"><button class=btn id=ex>Export backup</button><input type=file id=im accept=".json"></div></div>`;
+ $$('[data-d]').forEach(b=>b.onclick=()=>{saveH(H().filter(e=>e.id!=b.dataset.d));vP()});$('#ex').onclick=()=>dl('coach-progress.json',JSON.stringify(H()));$('#im').onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text());Array.isArray(d)&&(saveH(d),vP())}catch{alert('Invalid file')}}}
+function vW(){const all=H().sort((a,b)=>a.id-b.id);let w=[];if(all.length){const cut=new Date(new Date(all.at(-1).date)-6*864e5).toISOString().slice(0,10);w=all.filter(e=>e.date>=cut)}
+ if(w.length<2){$('#v').innerHTML='<div class=card><h2>Weekly review</h2><p class=mu>Analyze at least 2 recordings within a week to unlock your review.</p></div>';return}
+ const f=w[0],l=w.at(-1),g=(e,k)=>['ci','cl','fl'].includes(k)?e[k]:e.sc[k],K=[['Confidence','ci'],['Voice clarity','cl'],['Fluency','fl'],...Object.entries(DIMS).filter(x=>x[0]!='clarity').map(x=>[x[1],x[0]])];
+ const rows=K.map(([n,k])=>{const a=g(f,k),b=g(l,k);if(a==null||b==null)return null;const d=r1(b-a);return{n,a,b,av:r1(avg(w.map(e=>g(e,k)))),d,s:d>=.7?'Improved':d<=-.7?'Worse':'Flat'}}).filter(Boolean),t=(rows[0].d+rows[1].d)/2,vd=t>=.7?'Improved':t<=-.7?'Declined':'Flat';
+ $('#v').innerHTML=`<div class=card><h2>Weekly review · ${f.date} → ${l.date}</h2><p class=mu>${w.length} recordings on ${new Set(w.map(e=>e.date)).size} days</p><div style="font:800 46px Sora;color:${vd=='Improved'?'var(--g)':vd=='Declined'?'var(--r)':'var(--a)'}">${vd}</div></div>
+ <div class=two><div class=card><h2>✅ Improved</h2>${rows.filter(r=>r.s=='Improved').map(r=>`<p><b>${r.n}</b><br><span class=up>${r.a} → ${r.b}</span></p>`).join('')||'<p class=mu>Nothing cleared the +0.7 threshold.</p>'}</div><div class=card><h2>🎯 Still to improve</h2>${rows.filter(r=>r.s!='Improved').sort((a,b)=>a.b-b.b).slice(0,5).map(r=>`<p><b>${r.n}</b> <span class="${r.s=='Worse'?'dn':'mu'}">(${r.s})</span><br><span class=mu>${r.a} → ${r.b}</span></p>`).join('')}</div></div>
+ <div class=card><h2>Claude's weekly coaching review</h2><div id=wk><button class="btn pri" id=wb>Generate with Claude</button></div></div>`;
+ $('#wb').onclick=()=>claude(`Weekly review request. These are my recordings from the last 7 days, oldest first (scores are 1-10; metrics are from audio analysis):\n${JSON.stringify(w.map(e=>({date:e.date,topic:e.topic,ci:e.ci,clarity:e.cl,fluency:e.fl,scores:e.sc,metrics:e.m})))}\n\nGive me: 1) ## Verdict: did I improve overall; 2) ## What improved (with before/after numbers); 3) ## What I must still improve (ranked, with targets); 4) ## Patterns you notice; 5) ## Next week's plan (Mon–Sun drills).`,$('#wk'),2200)}
+function vC(){const c=CFG(),F=(k,l,t='password',p='')=>`<label>${l}</label><input id="c_${k}" type="${t}" placeholder="${p}" value="${esc(c[k]||'')}">`;
+ $('#v').innerHTML=`<div class=card><h2>Settings</h2><p class=mu>Your settings and API keys are stored in this browser. When Fast cloud transcription is selected, the audio/video file is sent to Groq for transcription. Do not use this mode for sensitive recordings.</p><h3>Fast cloud transcription</h3>${F('gq','Groq API key (required for fast transcription)')}<p class=mu>Get a key from the Groq developer console. Keep it private; this single-file app stores it in this browser, so use it only for your personal local app.</p>${F('an','Anthropic API key (optional — only for the deeper Claude coaching button)')}<h3>Private GitHub folder</h3>${F('gt','GitHub token (fine-grained, read-only, Contents access to this one repo)')}${F('repo','Repository','text','yourname/your-private-repo')}${F('path','Folder inside the repo','text','recordings')}<h3>App passcode</h3><p class=mu>Locks the app on this browser. Leave blank to remove.</p><input id="c_pc" type="password" placeholder="New passcode"><div class=row style="margin-top:16px"><button class="btn pri" id=sv>Save settings</button><button class=btn id=ca>Clear all my data</button><span id=ok class=up></span></div></div>`;
+ $('#sv').onclick=async()=>{const n={};['gq','an','gt','repo','path'].forEach(k=>n[k]=$('#c_'+k).value.trim());const p=$('#c_pc').value;n.pc=p?await sha(p):'';localStorage.setItem('sc_cfg',JSON.stringify(n));$('#ok').textContent='Saved ✓'};
+ $('#ca').onclick=()=>{if(confirm('Delete all history, settings and keys from this browser?')){localStorage.clear();location.reload()}}}
+const VW={s:vS,p:vP,w:vW,c:vC};$$('#nav button').forEach(b=>b.onclick=()=>{$$('#nav button').forEach(x=>x.classList.toggle('on',x==b));VW[b.dataset.t]()});
+$('#th').onclick=()=>setTheme(document.documentElement.dataset.theme=='dark'?'light':'dark');setTheme(localStorage.getItem('sc_theme')||'dark');
+$('#lkb').onclick=async()=>{if(await sha($('#lki').value)===CFG().pc)$('#lk').style.display='none';else $('#lki').value=''};if(CFG().pc)$('#lk').style.display='flex';
+
+/* ===== Speech insights (added): volume projection, flowchart, attention score, attitude ===== */
+if(top!==self)$('#hub').style.display='none';
+const _show=show;show=function(r){_show(r);try{insights(r)}catch(e){console.error(e)}};
+function insights(r){
+ const w=r.wf,n=w.length,N=60,P=[];for(let i=0;i<N;i++)P.push(avg(w.slice(Math.floor(i*n/N),Math.floor((i+1)*n/N)))||0);
+ const mx=(N-1)/2,my=avg(P);let sxy=0,sxx=0;P.forEach((y,i)=>{sxy+=(i-mx)*(y-my);sxx+=(i-mx)**2});const sl=sxy/sxx,ic=my-sl*mx,E=Math.round(N*.25),L=i=>Math.min(1,Math.max(0,ic+sl*i)),g=k=>r.sc[k]??5;
+ const op=avg(P.slice(0,9)),cs=avg(P.slice(-9)),drop=sl*N;
+ let a=10*(.25*g('variety')+.2*g('volume')+.2*g('pace')+.15*g('pauses')+.1*g('fillers')+.1*g('presence'));a+=op>=my?4:-4;a+=drop<-.12?-6:sl>=0?3:0;a=Math.round(Math.max(0,Math.min(100,a)));
+ const att=a>=78?'Commanding':a>=62?'Confident':a>=46?'Tentative':'Hesitant',en=avg([g('volume'),g('variety'),g('pace')]),st=avg([g('fillers'),g('pauses')]);
+ const tips=[op<my?'Your opening is quieter than your average. Start at full volume, the first 10 seconds decide attention.':'Strong opening: you started at or above your average volume.',drop<-.12?'Your volume fades toward the end. Land the close louder than the body.':'Your volume holds through to the close.',en>st+1.5?'High energy but shaky delivery. Cut fillers and pauses.':st>en+1.5?'Steady delivery but flat energy. Add vocal variety and punch.':'Energy and steadiness are balanced.'];
+ const ph=[['Opening',0,.15],['Body',.15,.85],['Close',.85,1]].map(([nm,x,y])=>{const wd2=r.W.filter(o=>o.start>=x*r.secs&&o.start<y*r.secs),v=avg(P.slice(Math.floor(x*N),Math.max(Math.floor(x*N)+1,Math.floor(y*N)))),mn=(y-x)*r.secs/60,fl=wd2.filter(o=>HARD.has(cl(o.word))).length,hz=r.hes.filter(o=>o.t>=x*r.secs&&o.t<y*r.secs).length,ok=v>=.9*my&&fl/mn<=3;
+  return{nm,v,wpm:Math.round(wd2.length/mn),fl,hz,c:ok?'var(--g)':v>=.75*my?'var(--a)':'var(--r)'}});
+ const W2=900,H2=230,Xc=i=>30+i*(W2-50)/(N+E),Yc=v=>H2-30-v*(H2-60),area='M'+Xc(0)+','+Yc(0)+P.map((v,i)=>' L'+Xc(i)+','+Yc(v)).join('')+' L'+Xc(N-1)+','+Yc(0)+'Z';
+ const vol=`<svg viewBox="0 0 ${W2} ${H2}" style="width:100%"><path d="${area}" fill="var(--c3)" opacity=".25"/><polyline fill="none" stroke="var(--c3)" stroke-width="2.5" points="${P.map((v,i)=>Xc(i)+','+Yc(v)).join(' ')}"/><line x1="${Xc(0)}" y1="${Yc(L(0))}" x2="${Xc(N-1)}" y2="${Yc(L(N-1))}" stroke="var(--c1)" stroke-width="2" stroke-dasharray="6 5"/><line x1="${Xc(N-1)}" y1="${Yc(L(N-1))}" x2="${Xc(N+E-1)}" y2="${Yc(L(N+E-1))}" stroke="var(--c2)" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round"/><text x="${Xc(N+E-1)-4}" y="${Yc(L(N+E-1))-10}" text-anchor="end" fill="var(--c2)" font-size="12">projected</text><text x="30" y="${H2-8}" fill="var(--mu)" font-size="12">0:00</text><text x="${Xc(N-1)}" y="${H2-8}" text-anchor="end" fill="var(--mu)" font-size="12">${mmss(r.secs)}</text></svg>`;
+ const nx=[40,300,560],fc=`<svg viewBox="0 0 900 170" style="width:100%"><defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--mu)"/></marker></defs>${ph.map((o,i)=>`<rect x="${nx[i]}" y="30" width="220" height="110" rx="22" fill="var(--sf2)" stroke="${o.c}" stroke-width="2"/><text x="${nx[i]+20}" y="60" fill="${o.c}" font-size="13" font-weight="700">${o.nm.toUpperCase()}</text><text x="${nx[i]+20}" y="88" fill="var(--tx)" font-size="14">Volume ${Math.round(o.v/my*100)}% of avg</text><text x="${nx[i]+20}" y="110" fill="var(--mu)" font-size="13">${o.wpm} WPM · ${o.fl} fillers</text><text x="${nx[i]+20}" y="128" fill="var(--mu)" font-size="13">${o.hz} hesitations</text>`+(i<2?`<line x1="${nx[i]+222}" y1="85" x2="${nx[i+1]-4}" y2="85" stroke="var(--mu)" stroke-width="2" marker-end="url(#ar)"/>`:'')).join('')}<line x1="782" y1="85" x2="806" y2="85" stroke="var(--mu)" stroke-width="2" marker-end="url(#ar)"/><polygon points="840,20 892,85 840,150 788,85" fill="var(--sf2)" stroke="${a>=62?'var(--g)':'var(--r)'}" stroke-width="2"/><text x="840" y="82" text-anchor="middle" fill="var(--tx)" font-size="12">Held</text><text x="840" y="98" text-anchor="middle" fill="${a>=62?'var(--g)':'var(--r)'}" font-size="13" font-weight="700">${a>=62?'YES':'NOT YET'}</text></svg>`;
+ const day=r.date||new Date().toISOString().slice(0,10);let h=[];try{h=JSON.parse(localStorage.getItem('sc_att')||'[]')}catch(e){}
+ h=h.filter(x=>x.date!==day);h.push({date:day,attn:a,att,vol:r.m.meanDb,wpm:r.m.wpm});h.sort((x,y)=>x.date.localeCompare(y.date));h=h.slice(-30);localStorage.setItem('sc_att',JSON.stringify(h));localStorage.setItem('hub_speech',JSON.stringify({date:day,attn:a,att}));
+ let tr='';if(h.length>1){const k=h.length,m2=(k-1)/2,ma=avg(h.map(x=>x.attn));let u=0,v2=0;h.forEach((x,i)=>{u+=(i-m2)*(x.attn-ma);v2+=(i-m2)**2});const s2=u/v2,nxt=Math.round(Math.max(0,Math.min(100,ma+s2*(k-m2)))),X2=i=>20+i*860/k,Y2=v=>90-v*.8;
+  tr=`<h2 style="margin-top:26px">Daily attention trend</h2><svg viewBox="0 0 900 100" style="width:100%"><polyline fill="none" stroke="var(--c1)" stroke-width="3" points="${h.map((x,i)=>X2(i)+','+Y2(x.attn)).join(' ')}"/><line x1="${X2(k-1)}" y1="${Y2(h[k-1].attn)}" x2="${X2(k)}" y2="${Y2(nxt)}" stroke="var(--c2)" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round"/>${h.map((x,i)=>`<circle cx="${X2(i)}" cy="${Y2(x.attn)}" r="4" fill="var(--c1)"/>`).join('')}</svg><p class=mu>Projected next session: <b>${nxt}</b>. ${s2>0?'You are trending up.':'You are trending flat or down. Rework your opening.'}</p>`}
+ $('#res').insertAdjacentHTML('afterbegin',`<div class=card><h2>Attention score <small class=mu>· estimate from voice signals</small></h2><div style="display:flex;gap:28px;align-items:center;flex-wrap:wrap"><div style="font:800 76px/1 Sora">${a}</div><div><div style="font:700 22px Sora">${att}</div><p class=mu style="margin:6px 0 0">${tips.join(' ')}</p></div></div><h2 style="margin-top:26px">Volume projection</h2>${vol}<p class=mu style="font-size:13px">Solid: your volume across the speech. Dashed: the trend line. Dotted: where it heads if you kept speaking.</p><h2 style="margin-top:26px">Speech flow</h2>${fc}${tr}</div>`)}
+setInterval(()=>{if(src=='gh'&&!busy&&$('#ghl'))lib()},30000);vS();
+</script></body></html>
