@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Goals</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#15120f;--panel:#1e1a16;--panel2:#27221c;--tx:#f3eadc;--mu:#b0a190;--ln:#322b24;--ln2:#4a4036;--good:#98a067;--ac:#d6a24a;--ink:#1d160b}
+body[data-theme=light]{--bg:#f3ece0;--panel:#fcf8f0;--panel2:#ebe2d2;--tx:#231e18;--mu:#6d6152;--ln:#ded3c0;--ln2:#c6b8a0;--good:#6c7440}
+*{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--tx);font:400 14px/1.5 Figtree,system-ui,sans-serif;font-variant-numeric:tabular-nums;min-height:100vh}
+.wrap{max-width:1040px;margin:0 auto;padding:32px 20px 96px}:focus-visible{outline:2px solid var(--ac);outline-offset:2px}[hidden]{display:none!important}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:32px;padding-bottom:16px;border-bottom:1px solid var(--ln)}
+.nm{font-weight:600;font-size:16px}.eye,.mu,p,.sf,.lb,.rt,.tm{color:var(--mu)}.eye,.sf,.lb,.rt,.tm,.gm{font-size:12px}
+.acts,.rt,.hr,.af{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.hr{margin-bottom:16px}.af{margin-bottom:8px}
+input{background:var(--panel2);border:1px solid var(--ln);border-radius:8px;padding:7px 10px;color:var(--tx);font:inherit;min-width:0}.af input{flex:1}#mn{width:72px}
+.btn{display:inline-block;border:1px solid var(--ln);background:var(--panel);color:var(--tx);border-radius:8px;padding:8px 16px;font:inherit;font-weight:500;cursor:pointer;text-decoration:none}.btn:hover{border-color:var(--ln2);background:var(--panel2)}
+.btn.pri{background:var(--ac);border-color:var(--ac);color:var(--ink);font-weight:600}.btn.sm{padding:4px 12px}.btn:disabled{opacity:.6;cursor:default}
+h1{font-size:30px;font-weight:600;letter-spacing:-.02em;line-height:1.2;margin:4px 0 8px}h2{font-size:16px;font-weight:600}h3{font-size:18px;font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin:24px 0;background:var(--panel);border:1px solid var(--ln);border-radius:12px}.st{padding:16px;border-left:1px solid var(--ln)}.st:first-child{border:0}.st small{display:block;color:var(--mu)}.st b{display:block;font-size:22px;font-weight:600}
+.card{background:var(--panel);border:1px solid var(--ln);border-radius:12px;padding:20px}.ch{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:32px}
+.plot{position:relative;height:150px;display:flex;align-items:flex-end;gap:6px;border-bottom:1px solid var(--ln)}.b{flex:1;min-width:0;border-radius:3px 3px 0 0;background:var(--ln2)}.b.hi{background:var(--ac)}
+.ln{position:absolute;left:0;right:0;border-top:1px dashed var(--mu)}.ln span{position:absolute;right:0;top:-20px;font-size:11px;color:var(--mu)}
+.xl{display:flex;gap:6px;margin-top:8px}.xl span{flex:1;text-align:center;font-size:11px;color:var(--mu)}.xl .now{color:var(--tx);font-weight:600}
+.gg{display:flex;flex-direction:column;gap:12px}.gc{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;gap:24px;align-items:center;cursor:pointer}.gc:hover{border-color:var(--ln2)}
+.tl{background:none;border:0;padding:0;color:inherit;font:inherit;text-align:left;cursor:pointer;overflow-wrap:anywhere}.td b{display:block;font-size:18px;font-weight:600}
+.bar{height:6px;border-radius:6px;background:var(--panel2);overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--mu)}.bar i.met{background:var(--good)}
+.alert{display:flex;flex-direction:column;padding:12px 16px;border:1px solid var(--ac);border-radius:12px;margin-bottom:24px}.alert span{color:var(--mu)}
+.tr{display:grid;grid-template-columns:22px minmax(0,1fr) auto auto;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--ln)}.tr.f{border:0}
+.ck{width:22px;height:22px;border:1px solid var(--ln2);border-radius:6px;display:grid;place-items:center;background:none;color:inherit;padding:0;font:inherit}button.ck{cursor:pointer}
+.dn .ck{background:var(--good);border-color:var(--good);color:var(--bg)}.dn .tn{text-decoration:line-through;opacity:.6}.tn{font-weight:500;overflow-wrap:anywhere}.tt{color:var(--mu);min-width:52px;text-align:right}
+.lk{background:none;border:0;color:var(--mu);font:inherit;cursor:pointer;padding:0;text-decoration:underline}
+.empty{border:1px dashed var(--ln2);border-radius:12px;padding:48px 24px;text-align:center;color:var(--mu)}.empty strong{display:block;color:var(--tx)}.empty a{color:var(--tx)}
+#fc{position:fixed;inset:0;z-index:30;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;text-align:center;overflow:auto}
+#fc svg{width:min(80vw,56vh);height:min(80vw,56vh);flex:none}#ft{font-size:clamp(48px,10vmin,112px);font-weight:600;line-height:1;letter-spacing:-.03em}#fn{font-size:20px;font-weight:600;max-width:36ch;overflow-wrap:anywhere}
+.tk{stroke:var(--ln2);stroke-width:1}.tk.q{stroke:var(--mu);stroke-width:2.5}.num{fill:var(--mu);font-size:11px;text-anchor:middle;dominant-baseline:central}
+#mini{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:12px;padding:8px 8px 8px 16px;background:var(--panel2);border:1px solid var(--ac);border-radius:12px;white-space:nowrap}
+@media(max-width:720px){.stats{grid-template-columns:1fr 1fr}.st{border:0}.gc{grid-template-columns:1fr;gap:12px}.tr{grid-template-columns:22px minmax(0,1fr) auto}.tt{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div><div class="nm">Goals dashboard</div><div class="eye" id="dt"></div></div>
+<div class="acts"><label class="rt">Daily minimum <input type="number" id="mn" min="1" max="720" inputmode="numeric"> min</label><label class="rt">Remind at <input type="time" id="rt"></label><button class="btn" id="nb"></button><a class="btn" href="index.html">Planner</a></div></header>
+<div id="al"></div>
+<main id="app"></main>
+</div>
+<div id="fc" role="dialog" aria-modal="true" aria-label="Running timer" hidden><p id="fnow"></p><div id="fn"></div><svg viewBox="0 0 300 300" id="dial" aria-hidden="true"></svg><div id="ft" role="timer"></div><p id="fm"></p><div class="acts"><button class="btn pri" id="fstop">Stop timer</button><button class="btn" id="fmin">Minimise</button></div></div>
+<div id="mini" hidden><span id="mt"></span><button class="btn sm" id="mshow">Show clock</button><button class="btn sm pri" id="mstop">Stop</button></div>
+<script>
+const API='/api/tasks',$=id=>document.getElementById(id),$$=s=>[...document.querySelectorAll(s)],MK='studyplan.min',
+LK='studyplan.timelog',SK='studyplan.steps',RK='studyplan.running',NK='studyplan.notified',TK='studyplan.remind';
+function js(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
+let S={brand:'#39ff88',tasks:[],goals:[]},LOG=js(LK,{}),STEPS=js(SK,{}),RUN=js(RK,null),VG=null,MINU=js('studyplan.minu',0),MIN=js(MK,20),SMALL=false,ALL=false,CF='',DIRTY=false,LAST='',sec=0;
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),
+addD=(s,n)=>{const d=new Date(s+'T00:00');d.setDate(d.getDate()+n);return d},
+esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),
+pc=(a,b)=>b?Math.round(a/b*100):0,mn=s=>Math.floor(s/60),
+hms=s=>{s=Math.floor(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60,p=n=>String(n).padStart(2,'0');return h?h+':'+p(m)+':'+p(x):m+':'+p(x)},
+hm=s=>{const m=mn(s);return m>=60?Math.floor(m/60)+'h '+String(m%60).padStart(2,'0')+'m':m+'m'},
+today=()=>ymd(new Date()),T0=d=>new Date(d+'T00:00').getTime();
+/* ---- time log: LOG[date][key]={g:goalId,s:seconds}; key t<taskId> or g<goalId> ---- */
+const ov=d=>Math.max(0,Math.min(Date.now(),T0(d)+864e5)-Math.max(RUN.s,T0(d)))/1000,
+secK=(k,d=today())=>((LOG[d]||{})[k]||{s:0}).s+(RUN&&RUN.k===k?ov(d):0),
+secG=(g,d=today())=>Object.values(LOG[d]||{}).reduce((a,r)=>a+(String(r.g)===String(g)?r.s:0),0)+(RUN&&String(RUN.g)===String(g)?ov(d):0),
+secA=(d=today())=>Object.values(LOG[d]||{}).reduce((a,r)=>a+r.s,0)+(RUN?ov(d):0),
+secW=g=>{const m=new Date();m.setDate(m.getDate()-((m.getDay()+6)%7));let a=0;for(let i=0;i<7;i++){const d=new Date(m);d.setDate(m.getDate()+i);a+=secG(g,ymd(d))}return a},
+secGT=g=>[...new Set([...Object.keys(LOG),today()])].reduce((a,d)=>a+secG(g,d),0);
+function add(k,g,a,b){while(a<b){const d=new Date(a),z=Math.min(b,new Date(d.getFullYear(),d.getMonth(),d.getDate()+1).getTime()),y=ymd(d),day=LOG[y]=LOG[y]||{},r=day[k]=day[k]||{g,s:0};r.s+=(z-a)/1000;a=z}
+ localStorage.setItem(LK,JSON.stringify(LOG))}
+function stop(){if(!RUN)return;add(RUN.k,RUN.g,RUN.s,Date.now());RUN=null;localStorage.removeItem(RK);DIRTY=true;sync()}
+function start(k,g){if(RUN&&RUN.k===k)return stop();stop();SMALL=false;RUN={k,g,s:Date.now()};localStorage.setItem(RK,JSON.stringify(RUN))}
+function merge(o){if(!o)return;for(const d in o)for(const k in o[d]){const a=(LOG[d]=LOG[d]||{})[k],b=o[d][k];if(!a||b.s>a.s)LOG[d][k]=b}localStorage.setItem(LK,JSON.stringify(LOG))}
+/* ---- data from the planner (same /api/tasks, same cache) ---- */
+function mergeSteps(o){if(!o)return;for(const g in o)if(!STEPS[g]||o[g].u>STEPS[g].u)STEPS[g]=o[g];localStorage.setItem(SK,JSON.stringify(STEPS))}
+function setMin(v,u){MIN=v;MINU=u;localStorage.setItem(MK,v);localStorage.setItem('studyplan.minu',u)}
+function mergeMin(o){if(o&&o.v>0&&o.u>MINU)setMin(o.v,o.u)}
+const stepsOf=g=>(STEPS[g]||{list:[]}).list;
+function saveSteps(g){STEPS[g].u=Date.now();localStorage.setItem(SK,JSON.stringify(STEPS));DIRTY=true;sync()}
+function addStep(){const v=$('ns').value.trim();if(!v||!VG)return;const o=STEPS[VG]=STEPS[VG]||{u:0,list:[]};o.list.push({id:Date.now(),t:v,d:false});$('ns').value='';saveSteps(VG);render();$('ns').focus()}
+function norm(){if(!Array.isArray(S.tasks))S.tasks=[];if(!Array.isArray(S.goals))S.goals=js('studyplan.goals',[])}
+async function load(){let s=null;try{const r=await fetch(API,{cache:'no-store'});if(r.ok)s=await r.json()}catch(e){}
+ if(!s)s=js('studyplan.cache',null);if(s){S=s;norm();merge(S.timelog);mergeSteps(S.steps);mergeMin(S.minimum)}}
+async function sync(){const pw=localStorage.getItem('studyplan.pw');if(!pw)return;
+ try{const r=await fetch(API,{cache:'no-store'});if(!r.ok)return;const s=await r.json();merge(s.timelog);mergeSteps(s.steps);mergeMin(s.minimum);if(MINU)s.minimum={v:MIN,u:MINU};s.timelog=LOG;s.steps=STEPS;
+  const w=await fetch(API,{method:'POST',headers:{'content-type':'application/json','x-admin-key':pw},body:JSON.stringify(s)});if(w.ok)DIRTY=false}catch(e){}}
+/* ---- which tasks count toward which goal (same rules as the planner) ---- */
+const SWD=new Set('the for and with into from that this get you your are was will can'.split(' ')),wd=s=>((s||'').toLowerCase().match(/[a-z0-9]{3,}/g)||[]).filter(w=>!SWD.has(w));
+function link(t){const tag=S.goals.find(g=>String(g.id)===String(t.goal));if(tag)return{g:tag,auto:false};
+ let b=null,bn=0;S.goals.forEach(g=>{const k=new Set([...wd(g.kw),...wd(g.title)]),n=wd(t.title).filter(w=>k.has(w)).length;if(n>bn){bn=n;b=g}});return b?{g:b,auto:true}:null}
+function groups(){const m={};S.goals.forEach(g=>m[g.id]=[]);S.tasks.forEach(t=>{const l=link(t);if(l)m[l.g.id].push({t,auto:l.auto})});return m}
+const prog=(g,l)=>{const sp=stepsOf(g.id),sd=sp.filter(x=>x.d).length,td=l.filter(x=>x.t.done).length;return{sd,sn:sp.length,td,tn:l.length,d:sd+td,n:sp.length+l.length,p:pc(sd+td,sp.length+l.length)}};
+const dl=g=>g.due?Math.ceil((new Date(g.due+'T00:00')-new Date(new Date().toDateString()))/864e5):null,
+active=()=>S.goals.filter(g=>{const d=dl(g);return d==null||d>=0}),
+dtxt=g=>{const d=dl(g);return d==null?'No target date':d<0?'Past target date':d===0?'Due today':d+' days left'},
+dlab=s=>{const n=Math.round((T0(s)-T0(today()))/864e5);return n===0?'Today':n===1?'Tomorrow':n===-1?'Yesterday':new Date(s+'T00:00').toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'})};
+/* ---- views ---- */
+const st=(l,v,f)=>`<div class="st"><small>${l}</small><b>${v}</b><div class="sf">${f}</div></div>`;
+function chart(gid){const t=today(),ds=[...Array(14)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-13+i);return ymd(d)}),
+ v=ds.map(d=>Math.round((gid?secG(gid,d):secA(d))/60)),mx=Math.max(MIN,...v)*1.15;
+ return `<div class="plot">${gid?`<div class="ln" style="bottom:${MIN/mx*100}%"><span>${MIN} min</span></div>`:''}${ds.map((d,i)=>`<div class="b${(gid?v[i]>=MIN:d===t)?' hi':''}" style="height:${Math.max(1.5,v[i]/mx*100)}%" title="${dlab(d)} · ${v[i]} min"></div>`).join('')}</div><div class="xl">${ds.map(d=>`<span${d===t?' class="now"':''}>${+d.slice(8)}</span>`).join('')}</div>`}
+function gcard(g){const on=RUN&&String(RUN.g)===String(g.id);return `<div class="card gc" data-g="${g.id}"><div><div class="gm">${dtxt(g)}${on?' · Timer running':''}</div><h3><button class="tl" data-g="${g.id}">${esc(g.title)}</button></h3>${g.why?`<p>${esc(g.why)}</p>`:''}<div class="gm">This week:&nbsp;<span data-gw="${g.id}"></span></div></div><div class="td"><div class="lb">Today</div><b data-gs="${g.id}"></b><div class="bar"><i data-gb="${g.id}"></i></div><div class="lb" data-gn="${g.id}"></div></div><button class="btn pri" data-s="g${g.id}" data-sg="${g.id}">${RUN&&RUN.k==='g'+g.id?'Stop':'Start'}</button></div>`}
+function home(){return `<h1>Long-term goals</h1><p style="margin-bottom:24px">Today’s time on each goal. Open a goal for its progress, steps and timers.</p>`+
+ (S.goals.length?`<div class="gg">${S.goals.map(gcard).join('')}</div>`:'<div class="empty"><strong>No goals yet</strong>Add a long-term goal in the planner and it appears here. <a href="index.html">Open planner</a></div>')}
+function detail(g,l){const q=prog(g,l),t=today(),sp=stepsOf(g.id);
+ l.forEach(x=>{x.s=ymd(addD(x.t.week,x.t.day));x.r=x.s===t?0:x.s>t?1:2});
+ l.sort((a,b)=>a.r-b.r||(a.r===2?b.s.localeCompare(a.s):a.s.localeCompare(b.s))||(a.t.t1||'').localeCompare(b.t.t1||''));
+ const run=k=>RUN&&RUN.k===k,row=(k,title,meta,done,f,ck)=>`<div class="tr${done?' dn':''}${f?' f':''}">${ck||'<span class="ck">'+(done?'✓':'')+'</span>'}<div><div class="tn">${title}</div><div class="tm">${meta}</div></div><span class="tt" data-tt="${k}"></span><button class="btn sm${run(k)?' pri':''}" data-s="${k}" data-sg="${g.id}">${run(k)?'Stop':'Start'}</button></div>`,
+ srows=sp.map((x,i)=>row('s'+x.id,esc(x.t),'Step '+(i+1)+' · <button class="lk" data-sx="'+x.id+'">Remove</button>',x.d,false,`<button class="ck" data-sd="${x.id}" aria-label="Mark step done">${x.d?'✓':''}</button>`)).join(''),
+ rows=(ALL?l:l.slice(0,10)).map(x=>row('t'+x.t.id,esc(x.t.title),dlab(x.s)+' · '+(x.t.t1?x.t.t1+(x.t.t2?' – '+x.t.t2:''):'Anytime')+(x.auto?' · Auto-matched':''),x.t.done)).join('');
+ return `<div class="hr"><button class="btn" data-back>← All goals</button><a class="btn" href="#goal-${g.id}" target="_blank">Open in its own tab ↗</a></div><div class="eye">${dtxt(g)}${g.due?' · '+new Date(g.due+'T00:00').toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}):''}</div><h1>${esc(g.title)}</h1>${g.why?`<p>${esc(g.why)}</p>`:''}
+<div class="stats">${st('Progress',q.p+'%',q.sd+' of '+q.sn+' steps · '+q.td+' of '+q.tn+' tasks')}${st('Today',`<span data-gs="${g.id}"></span>`,`<span data-gn="${g.id}"></span><div class="bar sm"><i data-gb="${g.id}"></i></div>`)}${st('This week',`<span data-gw="${g.id}"></span>`,'Monday to Sunday')}${st('All time',hm(secGT(g.id)),'Time on this goal')}</div>
+<section class="card" style="margin-bottom:16px"><div class="ch"><h2>Time on this goal, last 14 days</h2></div><div id="chart">${chart(g.id)}</div></section>
+<section class="card" style="margin-bottom:16px"><div class="ch" style="margin-bottom:16px"><h2>Steps to reach this goal</h2></div><div class="af"><input type="text" id="ns" data-g="${g.id}" placeholder="Add a step" maxlength="120"><button class="btn pri" data-addstep>Add step</button></div>${srows||'<p>No steps yet. Break the goal into steps you can finish one at a time.</p>'}</section>
+<section class="card"><div class="ch" style="margin-bottom:8px"><h2>Tasks</h2>${l.length>10?`<button class="btn sm" data-all>${ALL?'Show fewer':'Show all '+l.length}</button>`:''}</div>${row('g'+g.id,'General work on this goal','Not tied to a task',false,true)}${rows}</section>`}
+function render(){const o=$('ns'),kv=o&&o.value,kf=o&&document.activeElement===o,kg=o&&o.dataset.g;
+ if(S.brand&&S.brand.toLowerCase()!=='#39ff88')document.body.style.setProperty('--ac',S.brand);else document.body.style.removeProperty('--ac');document.body.dataset.theme=localStorage.getItem('studyplan.theme')||'dark';
+ const gm=groups(),g=VG&&S.goals.find(x=>String(x.id)===VG);$('app').innerHTML=g?detail(g,gm[g.id]||[]):home();const x=$('ns');if(x&&kv&&kg===VG){x.value=kv;if(kf)x.focus()}banner();notifBtn();focusView();tick()}
+/* ---- live updates, reminders ---- */
+function tick(){sec++;const n=Date.now();clockText();if(document.activeElement!==$('mn'))$('mn').value=MIN;
+ $$('[data-tt]').forEach(e=>e.textContent=hms(secK(e.dataset.tt)));
+ $$('[data-gs]').forEach(e=>e.textContent=mn(secG(e.dataset.gs))+' of '+MIN+' min');
+ $$('[data-gn]').forEach(e=>{const s=secG(e.dataset.gn);e.textContent=s>=MIN*60?'Daily minimum met':(MIN-mn(s))+' min to go'});
+ $$('[data-gb]').forEach(e=>{const s=secG(e.dataset.gb);e.style.width=Math.min(100,s/(MIN*60)*100)+'%';e.classList.toggle('met',s>=MIN*60)});
+ $$('[data-gw]').forEach(e=>e.textContent=hm(secW(e.dataset.gw)));
+ document.title=RUN?hms((n-RUN.s)/1000)+' · Goals':'Goals';
+ if(sec%15===0){banner();const c=$('chart');if(c&&RUN)c.innerHTML=chart(VG||CF)}}
+const behind=()=>active().filter(g=>secG(g.id)<MIN*60),
+remAfter=()=>{const[h,m]=($('rt').value||'20:00').split(':'),n=new Date();return n.getHours()*60+n.getMinutes()>=+h*60+ +m};
+function banner(){const b=behind();$('al').innerHTML=remAfter()&&b.length?`<div class="alert"><b>${b.length} goal${b.length>1?'s':''} under ${MIN} min today</b><span>${b.map(g=>esc(g.title)+' ('+mn(secG(g.id))+' min)').join(' · ')}</span></div>`:''}
+function remind(){if(!('Notification' in window)||Notification.permission!=='granted'||!remAfter())return;const N=js(NK,{}),t=today();
+ behind().forEach(g=>{const k=t+'_'+g.id;if(Date.now()-(N[k]||0)<36e5)return;N[k]=Date.now();
+  try{new Notification(g.title,{body:mn(secG(g.id))+' of '+MIN+' min today. Start a timer to reach your daily minimum.',tag:k})}catch(e){}});
+ localStorage.setItem(NK,JSON.stringify(N))}
+function notifBtn(){const b=$('nb');if(!('Notification' in window)){b.style.display='none';return}const p=Notification.permission;
+ b.textContent=p==='granted'?'Reminders on':p==='denied'?'Reminders blocked':'Enable reminders';b.disabled=p!=='default'}
+/* ---- full-screen clock ---- */
+const pt=(r,i)=>{const a=i/60*2*Math.PI;return[150+r*Math.sin(a),150-r*Math.cos(a)]};
+$('dial').innerHTML=[...Array(60)].map((_,i)=>{const a=pt(i%5?124:118,i),b=pt(130,i);return `<line class="tk${i%5?'':' q'}" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/>`}).join('')+[...Array(12)].map((_,i)=>{const p=pt(104,i*5);return `<text class="num" x="${p[0]}" y="${p[1]}">${i*5||60}</text>`}).join('')+'<circle cx="150" cy="150" r="142" fill="none" stroke="var(--panel2)" stroke-width="8"/><circle id="arc" cx="150" cy="150" r="142" fill="none" stroke="var(--ac)" stroke-width="8" pathLength="100" stroke-dasharray="100" transform="rotate(-90 150 150)"/><line id="hm" x1="150" y1="150" x2="150" y2="78" stroke="var(--tx)" stroke-width="5" stroke-linecap="round"/><line id="hs" x1="150" y1="168" x2="150" y2="30" stroke="var(--ac)" stroke-width="2" stroke-linecap="round"/><circle cx="150" cy="150" r="6" fill="var(--ac)"/>';
+function runName(){const id=RUN.k.slice(1);if(RUN.k[0]==='t'){const t=S.tasks.find(x=>x.id==id);if(t)return t.title}if(RUN.k[0]==='s'){const s=stepsOf(RUN.g).find(x=>x.id==id);if(s)return s.t}const g=S.goals.find(x=>String(x.id)===String(RUN.g));return g?g.title:'Timer'}
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;let RAF=0;
+function hands(){RAF=0;if(!RUN||SMALL)return;let s=(Date.now()-RUN.s)/1000;if(calm)s=Math.floor(s);$('hs').setAttribute('transform',`rotate(${s%60*6} 150 150)`);$('hm').setAttribute('transform',`rotate(${s%3600/10} 150 150)`);RAF=requestAnimationFrame(hands)}
+function clockText(){if(!RUN)return;const e=hms((Date.now()-RUN.s)/1000),s=secG(RUN.g);$('ft').textContent=e;$('mt').textContent=runName().slice(0,22)+' · '+e;$('fnow').textContent=new Date().toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});$('fm').textContent=mn(s)+' of '+MIN+' min today · '+(s>=MIN*60?'Daily minimum met':(MIN-mn(s))+' min to go');$('arc').style.strokeDashoffset=100-Math.min(100,s/(MIN*60)*100)}
+function focusView(){const big=!!RUN&&!SMALL;$('fc').hidden=!big;$('mini').hidden=!RUN||big;document.body.style.overflow=big?'hidden':'';document.querySelector('.wrap').inert=big;if(RUN){$('fn').textContent=runName();clockText()}if(big&&!RAF)hands()}
+$('fstop').onclick=$('mstop').onclick=()=>{stop();render()};
+$('fmin').onclick=()=>{SMALL=true;focusView()};$('mshow').onclick=()=>{SMALL=false;focusView()};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&RUN&&!SMALL){SMALL=true;focusView()}});
+addEventListener('storage',e=>{if(e.key===RK){RUN=js(RK,null);LOG=js(LK,{});render()}});
+$('mn').value=MIN;$('mn').onchange=()=>{const v=Math.min(720,Math.max(1,Math.round(+$('mn').value)||MIN));setMin(v,Date.now());$('mn').value=v;DIRTY=true;sync();render()};
+/* ---- wiring ---- */
+function route(){const m=location.hash.match(/^#goal-(\d+)$/);VG=m?m[1]:null;scrollTo(0,0)}
+async function poll(){await load();const sig=JSON.stringify([S.brand,S.tasks,S.goals,STEPS,MIN]);if(sig!==LAST){LAST=sig;render()}}
+$('app').onclick=e=>{const b=e.target.closest('button,[data-g].gc');if(!b)return;
+ if(b.dataset.g)location.hash='goal-'+b.dataset.g;
+ else if('back' in b.dataset)location.hash='';
+ else if(b.dataset.sd){const x=stepsOf(VG).find(y=>y.id==b.dataset.sd);if(x){x.d=!x.d;saveSteps(VG);render()}}
+ else if(b.dataset.sx){if(confirm('Remove this step?')){if(RUN&&RUN.k==='s'+b.dataset.sx)stop();STEPS[VG].list=STEPS[VG].list.filter(y=>y.id!=b.dataset.sx);saveSteps(VG);render()}}
+ else if('addstep' in b.dataset)addStep();
+ else if(b.dataset.s){start(b.dataset.s,b.dataset.sg);render()}
+ else if('stop' in b.dataset){stop();render()}
+ else if('all' in b.dataset){ALL=!ALL;render()}};
+$('app').onchange=e=>{if(e.target.id==='cf'){CF=e.target.value;$('chart').innerHTML=chart(CF)}};
+$('app').onkeydown=e=>{if(e.key==='Enter'&&e.target.id==='ns')addStep()};
+$('nb').onclick=async()=>{await Notification.requestPermission();notifBtn();remind()};
+$('rt').value=localStorage.getItem(TK)||'20:00';$('rt').onchange=()=>{localStorage.setItem(TK,$('rt').value);banner()};
+addEventListener('hashchange',()=>{route();render()});
+$('dt').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'});
+const c0=js('studyplan.cache',null);if(c0){S=c0;norm()}
+route();LAST=JSON.stringify([S.brand,S.tasks,S.goals,STEPS,MIN]);render();poll();
+setInterval(poll,5000);setInterval(tick,1000);setInterval(remind,30000);setInterval(()=>{if(DIRTY)sync()},60000);setTimeout(remind,3000);
+</script>
+</body>
+</html>
